@@ -1,0 +1,2963 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEURAL FUTURE — Bảo Tàng Số Trí Tuệ Nhân Tạo | Lịch Sử 10</title>
+
+  <!-- Google Fonts: Space Grotesk, Orbitron, Inter, Space Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            deepSpace: '#050816',
+            midnightNavy: '#080F20',
+            darkBlue: '#0B1630',
+            electricCyan: '#00E5FF',
+            neonBlue: '#247BFF',
+            holographicPurple: '#8B5CFF',
+            iceWhite: '#EAF7FF',
+            softGray: '#91A4BB',
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            tech: ['"Orbitron"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+            mono: ['"Space Mono"', 'monospace'],
+          },
+          boxShadow: {
+            cyanGlow: '0 0 28px rgba(0, 229, 255, 0.32)',
+            purpleGlow: '0 0 28px rgba(139, 92, 255, 0.32)',
+            glassDeep: '0 16px 48px rgba(0, 0, 0, 0.45)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Three.js (3D Holographic Brain / Neural Sphere & Future City) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    /* =========================================================================
+       NEURAL FUTURE – DIGITAL AI MUSEUM STYLESHEET
+       ========================================================================= */
+    :root {
+      --bg-deep: #050816;
+      --bg-midnight: #080F20;
+      --bg-dark-blue: #0B1630;
+      --glass-surface: rgba(255, 255, 255, 0.045);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --cyan: #00E5FF;
+      --blue: #247BFF;
+      --purple: #8B5CFF;
+      --ice: #EAF7FF;
+      --gray: #91A4BB;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      color: var(--ice);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Respect reduced motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050816;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #00E5FF, #8B5CFF);
+      border-radius: 999px;
+    }
+
+    /* Perspective Grid Background */
+    .cyber-grid {
+      background-image:
+        linear-gradient(to right, rgba(0, 229, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(139, 92, 255, 0.05) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, #000 55%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, #000 55%, transparent 100%);
+    }
+
+    /* Ambient Glow Blobs */
+    @keyframes floatSlowA {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(35px, -25px, 0) scale(1.08); }
+    }
+    @keyframes floatSlowB {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-40px, 30px, 0) scale(1.1); }
+    }
+    @keyframes pulseCore {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+
+    .ambient-cyan {
+      animation: floatSlowA 16s ease-in-out infinite;
+    }
+    .ambient-purple {
+      animation: floatSlowB 20s ease-in-out infinite;
+    }
+
+    /* Glassmorphism Panels & Magnetic Cards */
+    .glass-panel {
+      position: relative;
+      background: rgba(255, 255, 255, 0.045);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 420ms cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 420ms cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+    }
+
+    .glass-panel::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 0%),
+        rgba(0, 229, 255, 0.14),
+        rgba(139, 92, 255, 0.05) 38%,
+        transparent 70%
+      );
+      opacity: 0;
+      transition: opacity 350ms ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .glass-panel:hover::before {
+      opacity: 1;
+    }
+
+    .glass-panel:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0, 229, 255, 0.45);
+      background: rgba(255, 255, 255, 0.068);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.5), 0 0 28px rgba(0, 229, 255, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    /* Gradient Text */
+    .text-gradient-ai {
+      background: linear-gradient(120deg, #00E5FF 0%, #247BFF 48%, #8B5CFF 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .text-glow-cyan {
+      text-shadow: 0 0 26px rgba(0, 229, 255, 0.35);
+    }
+
+    /* Primary & Secondary Futuristic Buttons */
+    .btn-primary-ai {
+      position: relative;
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.18), rgba(36, 123, 255, 0.24));
+      border: 1px solid rgba(0, 229, 255, 0.55);
+      color: #EAF7FF;
+      overflow: hidden;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 280ms ease;
+    }
+
+    .btn-primary-ai::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: skewX(-22deg);
+      transition: left 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-primary-ai:hover {
+      transform: scale(1.03);
+      border-color: #00E5FF;
+      box-shadow: 0 0 32px rgba(0, 229, 255, 0.38);
+    }
+
+    .btn-primary-ai:hover::after {
+      left: 150%;
+    }
+
+    .btn-primary-ai:active {
+      transform: scale(0.97);
+    }
+
+    .btn-secondary-ai {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #EAF7FF;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 280ms ease,
+                  background-color 280ms ease,
+                  box-shadow 280ms ease;
+    }
+
+    .btn-secondary-ai:hover {
+      transform: scale(1.03);
+      border-color: rgba(139, 92, 255, 0.65);
+      background: rgba(139, 92, 255, 0.12);
+      box-shadow: 0 0 24px rgba(139, 92, 255, 0.24);
+    }
+
+    .btn-secondary-ai:active {
+      transform: scale(0.97);
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(35px);
+      filter: blur(8px);
+      transition: opacity 820ms cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 820ms cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 820ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    /* Stagger children inside visible sections */
+    .reveal-section .stagger-item {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-section.is-visible .stagger-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Data Flow Beam for Section 06 */
+    @keyframes flowBeam {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    .data-flow-line {
+      background: linear-gradient(90deg, rgba(0, 229, 255, 0.15), #00E5FF, #8B5CFF, rgba(0, 229, 255, 0.15));
+      background-size: 200% 100%;
+      animation: flowBeam 2.4s linear infinite;
+    }
+
+    /* Preloader Rings */
+    @keyframes spinClockwise {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinCounter {
+      to { transform: rotate(-360deg); }
+    }
+    .holo-ring-cw {
+      animation: spinClockwise 7s linear infinite;
+    }
+    .holo-ring-ccw {
+      animation: spinCounter 11s linear infinite;
+    }
+
+    /* Custom Cursor (Desktop Only) */
+    @media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+      .custom-cursor-enabled {
+        cursor: none;
+      }
+      .custom-cursor-enabled a,
+      .custom-cursor-enabled button,
+      .custom-cursor-enabled [role="button"] {
+        cursor: none;
+      }
+    }
+
+    #cursor-dot {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: #00E5FF;
+      box-shadow: 0 0 14px #00E5FF;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width 180ms ease, height 180ms ease, background-color 180ms ease;
+      display: none;
+    }
+
+    #cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      border: 1px solid rgba(0, 229, 255, 0.55);
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1),
+                  height 240ms cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 240ms ease,
+                  background-color 240ms ease;
+      display: none;
+    }
+
+    #cursor-ring.cursor-hover-btn {
+      width: 54px;
+      height: 54px;
+      border-color: #00E5FF;
+      background: rgba(0, 229, 255, 0.08);
+    }
+
+    #cursor-ring.cursor-hover-card {
+      width: 44px;
+      height: 44px;
+      border-color: #8B5CFF;
+      background: rgba(139, 92, 255, 0.08);
+    }
+
+    /* Modal Backdrop & Transition */
+    .modal-backdrop {
+      background: rgba(5, 8, 22, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* Three.js Canvas Sizing */
+    #hero-3d-canvas,
+    #future-3d-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+  </style>
+</head>
+
+<body class="bg-deepSpace text-iceWhite selection:bg-electricCyan/30 selection:text-iceWhite">
+
+  <!-- Custom Cursor Elements (Desktop) -->
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- =========================================================================
+       PAGE PRELOADER (1 - 1.6s fast transition into Hero)
+       ========================================================================= -->
+  <div
+    id="page-preloader"
+    class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-deepSpace transition-all duration-700 ease-out"
+    aria-live="polite"
+  >
+    <div class="relative flex items-center justify-center w-36 h-36 mb-6">
+      <div class="absolute inset-0 rounded-full border border-electricCyan/25 holo-ring-cw"></div>
+      <div class="absolute inset-3 rounded-full border border-dashed border-holographicPurple/45 holo-ring-ccw"></div>
+      <div class="relative z-10 flex flex-col items-center justify-center w-20 h-20 rounded-2xl bg-white/[0.04] border border-electricCyan/40 shadow-cyanGlow">
+        <span class="font-tech text-xl font-extrabold tracking-wider text-gradient-ai">AI</span>
+        <span class="font-mono text-[9px] tracking-[0.2em] text-softGray mt-0.5">2050 LAB</span>
+      </div>
+    </div>
+
+    <div class="w-56 sm:w-64 h-1.5 rounded-full bg-white/10 overflow-hidden mb-3">
+      <div
+        id="preloader-bar"
+        class="h-full w-0 rounded-full bg-gradient-to-r from-electricCyan via-neonBlue to-holographicPurple transition-all duration-700 ease-out"
+      ></div>
+    </div>
+    <p class="font-mono text-xs tracking-[0.24em] text-softGray uppercase">
+      Khởi tạo không gian triển lãm...
+    </p>
+  </div>
+
+  <!-- =========================================================================
+       FIXED SPATIAL BACKGROUND LAYER (Neural Particle Canvas + Ambient Glow + Grid)
+       ========================================================================= -->
+  <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
+    <!-- Deep Space Base & Perspective Grid -->
+    <div class="absolute inset-0 bg-gradient-to-b from-deepSpace via-midnightNavy to-darkBlue"></div>
+    <div id="parallax-grid" class="absolute inset-0 cyber-grid transition-transform duration-300 ease-out"></div>
+
+    <!-- Ambient Glows -->
+    <div
+      class="ambient-cyan absolute -top-28 -left-24 w-[420px] sm:w-[580px] h-[420px] sm:h-[580px] rounded-full opacity-35 blur-[130px]"
+      style="background: radial-gradient(circle, rgba(0,229,255,0.45), transparent 70%);"
+    ></div>
+    <div
+      class="ambient-purple absolute top-1/4 -right-28 w-[440px] sm:w-[620px] h-[440px] sm:h-[620px] rounded-full opacity-30 blur-[140px]"
+      style="background: radial-gradient(circle, rgba(139,92,255,0.48), transparent 70%);"
+    ></div>
+    <div
+      class="absolute -bottom-36 left-1/2 -translate-x-1/2 w-[680px] h-[360px] rounded-full opacity-25 blur-[130px]"
+      style="background: radial-gradient(circle, rgba(36,123,255,0.45), transparent 70%);"
+    ></div>
+
+    <!-- Neural Particle Canvas -->
+    <canvas id="neural-particle-canvas" class="w-full h-full"></canvas>
+  </div>
+
+  <!-- =========================================================================
+       PART V. FIXED NAVIGATION BAR
+       ========================================================================= -->
+  <header
+    id="main-navbar"
+    class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-transparent"
+  >
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a
+        href="#hero"
+        class="group flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-electricCyan rounded-xl px-2 py-1"
+      >
+        <span class="flex items-center justify-center w-9 h-9 rounded-xl bg-white/[0.06] border border-electricCyan/35 group-hover:border-electricCyan transition-colors">
+          <i data-lucide="cpu" class="w-4 h-4 text-electricCyan"></i>
+        </span>
+        <span class="font-display text-xs sm:text-sm font-bold tracking-wider text-iceWhite">
+          NHÓM 1 <span class="text-gradient-ai">CHUYÊN GIA AI</span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav aria-label="Điều hướng chính" class="hidden lg:flex items-center gap-1 xl:gap-2">
+        <a href="#hero" data-nav="hero" class="nav-link relative px-3.5 py-2 text-sm font-medium text-softGray hover:text-iceWhite transition-colors rounded-lg">
+          Trang chủ
+          <span class="nav-indicator absolute bottom-0 left-3.5 right-3.5 h-0.5 bg-electricCyan scale-x-0 transition-transform duration-300 origin-center rounded-full"></span>
+        </a>
+        <a href="#what-is-ai" data-nav="what-is-ai" class="nav-link relative px-3.5 py-2 text-sm font-medium text-softGray hover:text-iceWhite transition-colors rounded-lg">
+          AI là gì?
+          <span class="nav-indicator absolute bottom-0 left-3.5 right-3.5 h-0.5 bg-electricCyan scale-x-0 transition-transform duration-300 origin-center rounded-full"></span>
+        </a>
+        <a href="#timeline" data-nav="timeline" class="nav-link relative px-3.5 py-2 text-sm font-medium text-softGray hover:text-iceWhite transition-colors rounded-lg">
+          Lịch sử
+          <span class="nav-indicator absolute bottom-0 left-3.5 right-3.5 h-0.5 bg-electricCyan scale-x-0 transition-transform duration-300 origin-center rounded-full"></span>
+        </a>
+        <a href="#breakthroughs" data-nav="breakthroughs" class="nav-link relative px-3.5 py-2 text-sm font-medium text-softGray hover:text-iceWhite transition-colors rounded-lg">
+          Thành tựu
+          <span class="nav-indicator absolute bottom-0 left-3.5 right-3.5 h-0.5 bg-electricCyan scale-x-0 transition-transform duration-300 origin-center rounded-full"></span>
+        </a>
+        <a href="#applications" data-nav="applications" class="nav-link relative px-3.5 py-2 text-sm font-medium text-softGray hover:text-iceWhite transition-colors rounded-lg">
+          Ứng dụng
+          <span class="nav-indicator absolute bottom-0 left-3.5 right-3.5 h-0.5 bg-electricCyan scale-x-0 transition-transform duration-300 origin-center rounded-full"></span>
+        </a>
+        <a href="#future-ai" data-nav="future-ai" class="nav-link relative px-3.5 py-2 text-sm font-medium text-softGray hover:text-iceWhite transition-colors rounded-lg">
+          Tương lai
+          <span class="nav-indicator absolute bottom-0 left-3.5 right-3.5 h-0.5 bg-electricCyan scale-x-0 transition-transform duration-300 origin-center rounded-full"></span>
+        </a>
+        <a href="#quiz" data-nav="quiz" class="nav-link relative px-3.5 py-2 text-sm font-medium text-softGray hover:text-iceWhite transition-colors rounded-lg">
+          Kiểm tra
+          <span class="nav-indicator absolute bottom-0 left-3.5 right-3.5 h-0.5 bg-electricCyan scale-x-0 transition-transform duration-300 origin-center rounded-full"></span>
+        </a>
+      </nav>
+
+      <!-- Desktop Badge & Mobile Hamburger Button -->
+      <div class="flex items-center gap-3">
+        <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono bg-white/[0.05] border border-white/10 text-electricCyan">
+          <span class="w-2 h-2 rounded-full bg-electricCyan animate-pulse"></span>
+          LỊCH SỬ 10 • CN 4.0
+        </span>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Mở menu điều hướng"
+          aria-expanded="false"
+          class="lg:hidden p-2.5 rounded-xl bg-white/[0.06] border border-white/15 text-iceWhite hover:border-electricCyan transition-colors"
+        >
+          <i id="hamburger-icon" data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div
+      id="mobile-drawer"
+      class="lg:hidden overflow-hidden max-h-0 opacity-0 transition-all duration-350 ease-out bg-midnightNavy/95 backdrop-blur-xl border-b border-white/10"
+    >
+      <div class="px-4 py-4 space-y-1.5">
+        <a href="#hero" data-nav="hero" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-softGray hover:text-iceWhite hover:bg-white/[0.06]">Trang chủ</a>
+        <a href="#what-is-ai" data-nav="what-is-ai" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-softGray hover:text-iceWhite hover:bg-white/[0.06]">AI là gì?</a>
+        <a href="#timeline" data-nav="timeline" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-softGray hover:text-iceWhite hover:bg-white/[0.06]">Lịch sử</a>
+        <a href="#breakthroughs" data-nav="breakthroughs" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-softGray hover:text-iceWhite hover:bg-white/[0.06]">Thành tựu</a>
+        <a href="#applications" data-nav="applications" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-softGray hover:text-iceWhite hover:bg-white/[0.06]">Ứng dụng</a>
+        <a href="#future-ai" data-nav="future-ai" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-softGray hover:text-iceWhite hover:bg-white/[0.06]">Tương lai</a>
+        <a href="#quiz" data-nav="quiz" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-softGray hover:text-iceWhite hover:bg-white/[0.06]">Kiểm tra</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       MAIN EXHIBITION CONTENT
+       ========================================================================= -->
+  <main class="relative z-10">
+
+    <!-- =======================================================================
+         SECTION 01 – HERO: THE AGE OF INTELLIGENCE
+         ======================================================================= -->
+    <section
+      id="hero"
+      class="relative min-h-screen lg:min-h-[750px] flex items-center pt-20 pb-12 px-4 sm:px-6 lg:px-8"
+    >
+      <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <!-- Left Content Column -->
+        <div class="lg:col-span-7 space-y-6 text-left">
+          <div
+            id="hero-eyebrow"
+            class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.05] border border-electricCyan/35 text-electricCyan font-mono text-xs sm:text-sm tracking-[0.18em] uppercase opacity-0 translate-y-4 transition-all duration-700"
+          >
+            <span class="w-2 h-2 rounded-full bg-electricCyan shadow-cyanGlow"></span>
+            THE FOURTH INDUSTRIAL REVOLUTION
+          </div>
+
+          <h1
+            id="hero-title"
+            class="font-display text-4xl sm:text-6xl xl:text-7xl font-bold tracking-tight leading-[1.06] text-glow-cyan opacity-0 translate-y-6 transition-all duration-700 delay-150"
+          >
+            <span class="block text-iceWhite">TRÍ TUỆ</span>
+            <span class="block text-gradient-ai">NHÂN TẠO</span>
+          </h1>
+
+          <p
+            id="hero-subtitle"
+            class="text-lg sm:text-2xl font-medium text-iceWhite/90 max-w-2xl leading-snug opacity-0 translate-y-5 transition-all duration-700 delay-250"
+          >
+            Khi máy móc bắt đầu học hỏi, tư duy và kiến tạo tương lai.
+          </p>
+
+          <p
+            id="hero-desc"
+            class="text-sm sm:text-base text-softGray max-w-2xl leading-relaxed opacity-0 translate-y-5 transition-all duration-700 delay-350"
+          >
+            Từ những thuật toán đầu tiên đến các hệ thống AI tạo sinh hiện đại, trí tuệ nhân tạo đang thay đổi cách con người tiếp nhận tri thức, sản xuất, sáng tạo và khám phá thế giới.
+          </p>
+
+          <div
+            id="hero-cta"
+            class="flex flex-wrap items-center gap-4 pt-2 opacity-0 translate-y-5 transition-all duration-700 delay-500"
+          >
+            <a
+              href="#what-is-ai"
+              class="btn-primary-ai inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl font-display font-semibold text-sm sm:text-base tracking-wide"
+            >
+              <span>KHÁM PHÁ AI</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 text-electricCyan"></i>
+            </a>
+
+            <a
+              href="#timeline"
+              class="btn-secondary-ai inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl font-display font-semibold text-sm sm:text-base tracking-wide"
+            >
+              <i data-lucide="history" class="w-4 h-4 text-holographicPurple"></i>
+              <span>HÀNH TRÌNH LỊCH SỬ</span>
+            </a>
+          </div>
+
+          <!-- Academic Context Mini Strip -->
+          <div
+            id="hero-meta"
+            class="pt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono text-softGray opacity-0 transition-opacity duration-700 delay-600"
+          >
+            <span class="flex items-center gap-1.5">
+              <i data-lucide="book-open" class="w-3.5 h-3.5 text-electricCyan"></i>
+              Môn Lịch sử 10
+            </span>
+            <span class="flex items-center gap-1.5">
+              <i data-lucide="layers" class="w-3.5 h-3.5 text-holographicPurple"></i>
+              Cách mạng công nghiệp lần thứ tư
+            </span>
+            <span class="flex items-center gap-1.5">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-neonBlue"></i>
+              Trọng tâm: Trí tuệ nhân tạo (AI)
+            </span>
+          </div>
+        </div>
+
+        <!-- Right Column: 3D Holographic Brain / Neural Sphere -->
+        <div class="lg:col-span-5 relative flex items-center justify-center">
+          <div
+            id="hero-3d-wrapper"
+            class="relative w-full max-w-[460px] aspect-square rounded-3xl glass-panel p-2 scale-90 opacity-0 transition-all duration-1000 ease-out"
+          >
+            <!-- Holographic corner HUD markers -->
+            <div class="absolute top-4 left-4 z-10 font-mono text-[10px] tracking-widest text-electricCyan/80 uppercase pointer-events-none">
+              NEURAL CORE // 3D HOLOGRAM
+            </div>
+            <div class="absolute top-4 right-4 z-10 font-mono text-[10px] tracking-widest text-holographicPurple/90 uppercase pointer-events-none">
+              DRAG TO ORBIT
+            </div>
+            <canvas id="hero-3d-canvas" aria-label="Mô hình 3D mạng nơ-ron hologram của trí tuệ nhân tạo"></canvas>
+            <div class="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 px-3 py-1 rounded-full bg-deepSpace/75 border border-white/10 font-mono text-[11px] text-softGray whitespace-nowrap pointer-events-none">
+              Rê chuột hoặc chạm để xoay không gian
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 02 – WHAT IS ARTIFICIAL INTELLIGENCE?
+         ======================================================================= -->
+    <section
+      id="what-is-ai"
+      class="reveal-section py-24 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
+    >
+      <div class="text-center max-w-3xl mx-auto mb-14 stagger-item">
+        <span class="font-mono text-xs tracking-[0.22em] text-electricCyan uppercase">02 // KHÁI NIỆM CỐT LÕI</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold mt-2 text-iceWhite">
+          AI LÀ GÌ?
+        </h2>
+        <p class="mt-3 text-lg sm:text-xl text-gradient-ai font-medium">
+          Công nghệ giúp máy móc mô phỏng một số khả năng trí tuệ của con người.
+        </p>
+        <p class="mt-4 text-sm sm:text-base text-softGray leading-relaxed">
+          Trí tuệ nhân tạo (Artificial Intelligence – AI) là lĩnh vực khoa học máy tính nghiên cứu và phát triển các hệ thống có khả năng thực hiện những nhiệm vụ thường đòi hỏi trí thông minh của con người, như học tập, nhận diện, xử lý ngôn ngữ, suy luận và hỗ trợ ra quyết định.
+        </p>
+      </div>
+
+      <!-- Central AI Core + 5 Surrounding Glass Cards -->
+      <div class="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+        <!-- Cards 1, 2, 3 -->
+        <div id="ai-domain-cards-top" class="contents"></div>
+
+        <!-- Center AI Core Highlight Card (on desktop spans center column cleanly) -->
+        <div class="stagger-item md:col-span-2 lg:col-span-3 glass-panel p-6 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-6 border-electricCyan/30">
+          <div class="flex items-center gap-5">
+            <div class="relative flex-shrink-0 w-20 h-20 rounded-full flex items-center justify-center bg-gradient-to-br from-electricCyan/25 via-neonBlue/20 to-holographicPurple/25 border border-electricCyan/50 shadow-cyanGlow" style="animation: pulseCore 4s ease-in-out infinite;">
+              <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-electricCyan to-holographicPurple blur-[1px]"></div>
+            </div>
+            <div>
+              <span class="font-mono text-[11px] tracking-widest text-electricCyan uppercase">AI CORE • PHÂN BIỆT HỌC THUẬT</span>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-iceWhite mt-0.5">
+                Trí tuệ nhân tạo không đồng nghĩa với mọi thuật ngữ đi kèm
+              </h3>
+              <p class="text-sm text-softGray mt-1.5 max-w-3xl leading-relaxed">
+                <strong class="text-iceWhite">AI</strong> là bức tranh lớn về các hệ thống thông minh; <strong class="text-electricCyan">Machine Learning</strong> là phương pháp học từ dữ liệu; <strong class="text-holographicPurple">Deep Learning</strong> là nhánh dùng mạng nơ-ron nhiều lớp; <strong class="text-iceWhite">Computer Vision</strong> và <strong class="text-iceWhite">NLP</strong> tập trung vào thị giác và ngôn ngữ, còn <strong class="text-electricCyan">Generative AI</strong> tạo ra nội dung mới. AI hiện đại không có ý thức hay cảm xúc như con người.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cards 4, 5, 6 (5 domains + 1 quick note card) -->
+        <div id="ai-domain-cards-bottom" class="contents"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 03 – HISTORICAL TIMELINE
+         ======================================================================= -->
+    <section
+      id="timeline"
+      class="reveal-section py-24 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto"
+    >
+      <div class="text-center max-w-3xl mx-auto mb-16 stagger-item">
+        <span class="font-mono text-xs tracking-[0.22em] text-holographicPurple uppercase">03 // LỊCH SỬ PHÁT TRIỂN</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold mt-2 text-iceWhite">
+          HÀNH TRÌNH HÌNH THÀNH VÀ PHÁT TRIỂN AI
+        </h2>
+        <p class="mt-4 text-sm sm:text-base text-softGray leading-relaxed">
+          Trí tuệ nhân tạo không xuất hiện đột ngột trong Cách mạng công nghiệp lần thứ tư mà có hành trình nghiên cứu từ giữa thế kỷ XX, sau đó bứt phá mạnh mẽ nhờ dữ liệu lớn, sức mạnh tính toán và thuật toán hiện đại trong kỷ nguyên Công nghiệp 4.0.
+        </p>
+      </div>
+
+      <!-- Vertical Timeline Container with Scroll-Drawn Spine -->
+      <div class="relative">
+        <!-- Static Track Line -->
+        <div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-0.5 -translate-x-1/2 bg-white/10" aria-hidden="true"></div>
+        <!-- Dynamic Progress Spine -->
+        <div
+          id="timeline-progress-line"
+          class="hidden md:block absolute left-1/2 top-0 w-0.5 -translate-x-1/2 h-0 bg-gradient-to-b from-electricCyan via-neonBlue to-holographicPurple shadow-cyanGlow transition-all duration-150"
+          aria-hidden="true"
+        ></div>
+
+        <!-- Mobile Left Spine -->
+        <div class="md:hidden absolute left-4 top-0 bottom-0 w-0.5 bg-white/10" aria-hidden="true"></div>
+
+        <div id="timeline-items-container" class="space-y-10 md:space-y-14"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 04 – BREAKTHROUGH TECHNOLOGIES (BENTO GRID)
+         ======================================================================= -->
+    <section
+      id="breakthroughs"
+      class="reveal-section py-24 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
+    >
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 stagger-item">
+        <div>
+          <span class="font-mono text-xs tracking-[0.22em] text-electricCyan uppercase">04 // CÔNG NGHỆ NỀN TẢNG</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold mt-2 text-iceWhite">
+            NHỮNG THÀNH TỰU ĐỘT PHÁ CỦA AI
+          </h2>
+        </div>
+        <p class="text-sm text-softGray max-w-md">
+          Khám phá các trụ cột kỹ thuật giúp trí tuệ nhân tạo phân tích quy luật, nhận diện tri thức và tạo ra giá trị mới.
+        </p>
+      </div>
+
+      <!-- Asymmetric Bento Grid -->
+      <div id="bento-grid-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6"></div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 05 – AI CHANGES THE WORLD
+         ======================================================================= -->
+    <section
+      id="applications"
+      class="reveal-section py-24 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
+    >
+      <div class="text-center max-w-3xl mx-auto mb-12 stagger-item">
+        <span class="font-mono text-xs tracking-[0.22em] text-neonBlue uppercase">05 // ỨNG DỤNG THỰC TIỄN</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold mt-2 text-iceWhite">
+          AI ĐANG THAY ĐỔI THẾ GIỚI NHƯ THẾ NÀO?
+        </h2>
+        <p class="mt-4 text-sm sm:text-base text-softGray">
+          Chọn từng lĩnh vực để chuyển đổi không gian trưng bày và mở rộng chi tiết các ứng dụng tiêu biểu.
+        </p>
+      </div>
+
+      <!-- 5 Domain Selector Tabs -->
+      <div
+        id="domain-tabs"
+        role="tablist"
+        aria-label="Các lĩnh vực ứng dụng của AI"
+        class="stagger-item flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-10"
+      ></div>
+
+      <!-- Active Domain Showcase Panel -->
+      <div id="domain-showcase-card" class="stagger-item glass-panel p-6 sm:p-10 transition-all duration-500"></div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 06 – HOW AI WORKS (INTERACTIVE PIPELINE)
+         ======================================================================= -->
+    <section
+      id="how-ai-works"
+      class="reveal-section py-24 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
+    >
+      <div class="text-center max-w-3xl mx-auto mb-14 stagger-item">
+        <span class="font-mono text-xs tracking-[0.22em] text-electricCyan uppercase">06 // CƠ CHẾ VẬN HÀNH</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold mt-2 text-iceWhite">
+          BÊN TRONG BỘ NÃO CỦA AI
+        </h2>
+        <p class="mt-4 text-sm sm:text-base text-softGray leading-relaxed">
+          Khám phá một quy trình phổ biến cách hệ thống AI tiếp nhận dữ liệu và tạo kết quả. Lưu ý: không phải mọi hệ thống AI đều học theo cùng một quy trình duy nhất.
+        </p>
+      </div>
+
+      <!-- Interactive Pipeline Steps -->
+      <div class="stagger-item relative mb-10">
+        <!-- Animated Connecting Beam on Desktop -->
+        <div class="hidden lg:block absolute top-1/2 left-10 right-10 h-1 -translate-y-1/2 rounded-full data-flow-line opacity-60" aria-hidden="true"></div>
+
+        <div id="pipeline-steps-grid" class="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
+      </div>
+
+      <!-- Active Step Detail Inspector -->
+      <div id="pipeline-detail-box" class="stagger-item glass-panel p-6 sm:p-8 border-electricCyan/35"></div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 07 – BENEFITS AND CHALLENGES
+         ======================================================================= -->
+    <section
+      id="benefits-challenges"
+      class="reveal-section py-24 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
+    >
+      <div class="text-center max-w-3xl mx-auto mb-14 stagger-item">
+        <span class="font-mono text-xs tracking-[0.22em] text-holographicPurple uppercase">07 // GÓC NHÌN ĐA CHIỀU</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold mt-2 text-iceWhite">
+          HAI MẶT CỦA TRÍ TUỆ NHÂN TẠO
+        </h2>
+        <p class="mt-4 text-sm sm:text-base text-softGray">
+          Nhìn nhận khách quan cả cơ hội phát triển và những thách thức cần quản trị có trách nhiệm.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-11 gap-6 items-center">
+        <!-- Left: Opportunities (Cyan Stream) -->
+        <div class="lg:col-span-5 stagger-item glass-panel p-6 sm:p-8 border-electricCyan/35">
+          <div class="flex items-center justify-between mb-6">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-electricCyan/15 border border-electricCyan/40 flex items-center justify-center text-electricCyan">
+                <i data-lucide="trending-up" class="w-5 h-5"></i>
+              </span>
+              <div>
+                <span class="font-mono text-[11px] tracking-widest text-electricCyan uppercase">CYAN STREAM</span>
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-iceWhite">OPPORTUNITIES</h3>
+              </div>
+            </div>
+            <span class="h-2.5 w-12 rounded-full bg-gradient-to-r from-electricCyan to-transparent"></span>
+          </div>
+
+          <ul class="space-y-3.5 text-sm sm:text-base text-iceWhite/90">
+            <li class="flex items-start gap-3 p-3 rounded-xl bg-white/[0.03] border border-electricCyan/15">
+              <i data-lucide="check-circle-2" class="w-5 h-5 text-electricCyan flex-shrink-0 mt-0.5"></i>
+              <span><strong>Tăng năng suất lao động:</strong> Tự động hóa tác vụ lặp lại và hỗ trợ quy trình làm việc nhanh hơn.</span>
+            </li>
+            <li class="flex items-start gap-3 p-3 rounded-xl bg-white/[0.03] border border-electricCyan/15">
+              <i data-lucide="check-circle-2" class="w-5 h-5 text-electricCyan flex-shrink-0 mt-0.5"></i>
+              <span><strong>Hỗ trợ giải quyết những bài toán phức tạp:</strong> Mô phỏng cấu trúc phân tử, khí hậu và hệ thống lớn.</span>
+            </li>
+            <li class="flex items-start gap-3 p-3 rounded-xl bg-white/[0.03] border border-electricCyan/15">
+              <i data-lucide="check-circle-2" class="w-5 h-5 text-electricCyan flex-shrink-0 mt-0.5"></i>
+              <span><strong>Mở rộng khả năng tiếp cận tri thức:</strong> Dịch thuật, giải thích khái niệm và hỗ trợ học tập đa ngôn ngữ.</span>
+            </li>
+            <li class="flex items-start gap-3 p-3 rounded-xl bg-white/[0.03] border border-electricCyan/15">
+              <i data-lucide="check-circle-2" class="w-5 h-5 text-electricCyan flex-shrink-0 mt-0.5"></i>
+              <span><strong>Thúc đẩy nghiên cứu khoa học:</strong> Khai phá mẫu dữ liệu khổng lồ trong y sinh, thiên văn và vật liệu.</span>
+            </li>
+            <li class="flex items-start gap-3 p-3 rounded-xl bg-white/[0.03] border border-electricCyan/15">
+              <i data-lucide="check-circle-2" class="w-5 h-5 text-electricCyan flex-shrink-0 mt-0.5"></i>
+              <span><strong>Hỗ trợ sáng tạo và đổi mới:</strong> Gợi mở ý tưởng thiết kế, âm nhạc, nội dung và giải pháp kỹ thuật.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Center: Dual Stream AI Core -->
+        <div class="lg:col-span-1 stagger-item flex flex-row lg:flex-col items-center justify-center gap-3 py-2">
+          <div class="hidden lg:block w-0.5 h-16 bg-gradient-to-b from-electricCyan to-holographicPurple"></div>
+          <div
+            class="w-16 h-16 rounded-full bg-gradient-to-br from-electricCyan/30 via-midnightNavy to-holographicPurple/35 border border-white/25 flex items-center justify-center shadow-cyanGlow"
+            style="animation: pulseCore 3.5s ease-in-out infinite;"
+            title="AI Core cân bằng hai luồng tác động"
+          >
+            <i data-lucide="scale" class="w-7 h-7 text-iceWhite"></i>
+          </div>
+          <div class="hidden lg:block w-0.5 h-16 bg-gradient-to-b from-holographicPurple to-electricCyan"></div>
+        </div>
+
+        <!-- Right: Challenges (Purple Stream) -->
+        <div class="lg:col-span-5 stagger-item glass-panel p-6 sm:p-8 border-holographicPurple/35">
+          <div class="flex items-center justify-between mb-6">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-holographicPurple/15 border border-holographicPurple/40 flex items-center justify-center text-holographicPurple">
+                <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+              </span>
+              <div>
+                <span class="font-mono text-[11px] tracking-widest text-holographicPurple uppercase">PURPLE STREAM</span>
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-iceWhite">CHALLENGES</h3>
+              </div>
+            </div>
+            <span class="h-2.5 w-12 rounded-full bg-gradient-to-r from-holographicPurple to-transparent"></span>
+          </div>
+
+          <ul class="space-y-3.5 text-sm sm:text-base text-iceWhite/90">
+            <li class="flex items-start gap-3 p-3 rounded-xl bg-white/[0.03] border border-holographicPurple/15">
+              <i data-lucide="shield-alert" class="w-5 h-5 text-holographicPurple flex-shrink-0 mt-0.5"></i>
+              <span><strong>Nguy cơ sai lệch dữ liệu và kết quả:</strong> Dữ liệu thiên kiến có thể dẫn đến dự đoán thiếu công bằng.</span>
+            </li>
+            <li class="flex items-start gap-3 p-3 rounded-xl bg-white/[0.03] border border-holographicPurple/15">
+              <i data-lucide="shield-alert" class="w-5 h-5 text-holographicPurple flex-shrink-0 mt-0.5"></i>
+              <span><strong>Quyền riêng tư và bảo mật thông tin:</strong> Rủi ro rò rỉ hoặc lạm dụng dữ liệu cá nhân.</span>
+            </li>
+            <li class="flex items-start gap-3 p-3 rounded-xl bg-white/[0.03] border border-holographicPurple/15">
+              <i data-lucide="shield-alert" class="w-5 h-5 text-holographicPurple flex-shrink-0 mt-0.5"></i>
+              <span><strong>Tin giả và nội dung giả mạo:</strong> Hình ảnh, âm thanh, văn bản tổng hợp gây nhiễu thông tin.</span>
+            </li>
+            <li class="flex items-start gap-3 p-3 rounded-xl bg-white/[0.03] border border-holographicPurple/15">
+              <i data-lucide="shield-alert" class="w-5 h-5 text-holographicPurple flex-shrink-0 mt-0.5"></i>
+              <span><strong>Thay đổi cơ cấu việc làm:</strong> Yêu cầu người lao động nâng cấp kỹ năng số và tư duy phản biện.</span>
+            </li>
+            <li class="flex items-start gap-3 p-3 rounded-xl bg-white/[0.03] border border-holographicPurple/15">
+              <i data-lucide="shield-alert" class="w-5 h-5 text-holographicPurple flex-shrink-0 mt-0.5"></i>
+              <span><strong>Vấn đề bản quyền và trách nhiệm:</strong> Pháp lý về sở hữu trí tuệ và trách nhiệm khi xảy ra sự cố.</span>
+            </li>
+            <li class="flex items-start gap-3 p-3 rounded-xl bg-white/[0.03] border border-holographicPurple/15">
+              <i data-lucide="shield-alert" class="w-5 h-5 text-holographicPurple flex-shrink-0 mt-0.5"></i>
+              <span><strong>Sự phụ thuộc quá mức vào AI:</strong> Giảm tính chủ động kiểm chứng và tư duy độc lập của con người.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 08 – FUTURE OF AI (HOLOGRAPHIC CITY & PARALLAX 3D)
+         ======================================================================= -->
+    <section
+      id="future-ai"
+      class="reveal-section py-24 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
+    >
+      <div class="glass-panel p-6 sm:p-10 lg:p-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <!-- Left Narrative -->
+          <div class="lg:col-span-6 space-y-5 stagger-item">
+            <span class="font-mono text-xs tracking-[0.22em] text-electricCyan uppercase">08 // TẦM NHÌN 2050</span>
+            <h2 class="font-display text-3xl sm:text-5xl font-bold text-iceWhite">
+              THE FUTURE IS <span class="text-gradient-ai">INTELLIGENT</span>
+            </h2>
+            <p class="text-base sm:text-lg text-iceWhite/90 font-medium leading-relaxed">
+              Tương lai của trí tuệ nhân tạo không chỉ được quyết định bởi công nghệ, mà còn bởi cách con người lựa chọn phát triển và sử dụng nó.
+            </p>
+
+            <ul class="space-y-3 pt-2 text-sm sm:text-base text-softGray">
+              <li class="flex items-center gap-3">
+                <span class="w-2 h-2 rounded-full bg-electricCyan"></span>
+                <span>AI ngày càng đa phương thức, kết hợp linh hoạt nhiều dạng thông tin.</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-2 h-2 rounded-full bg-neonBlue"></span>
+                <span>Khả năng hỗ trợ nghiên cứu khoa học được mở rộng sâu hơn.</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-2 h-2 rounded-full bg-holographicPurple"></span>
+                <span>Các hệ thống AI được ứng dụng trong nhiều lĩnh vực của đời sống.</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-2 h-2 rounded-full bg-electricCyan"></span>
+                <span>AI có thể hỗ trợ con người sáng tạo và giải quyết vấn đề.</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-2 h-2 rounded-full bg-holographicPurple"></span>
+                <span>Phát triển AI an toàn, có trách nhiệm là yêu cầu quan trọng.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Right Interactive 3D Holographic City & Giant AI Sphere -->
+          <div class="lg:col-span-6 stagger-item">
+            <div
+            id="future-3d-wrapper"
+            class="relative w-full h-[360px] sm:h-[430px] rounded-2xl bg-deepSpace/80 border border-white/10 overflow-hidden"
+          >
+            <div class="absolute top-3.5 left-4 z-10 font-mono text-[10px] tracking-widest text-electricCyan uppercase pointer-events-none">
+              HOLOGRAPHIC CITY // PARALLAX VIEW
+            </div>
+            <canvas id="future-3d-canvas" aria-label="Thành phố tương lai hologram và quả cầu AI phát sáng"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         DEDICATED VIDEO VIEWER SECTION (INDEPENDENT SECTION)
+         ======================================================================= -->
+    <section
+      id="video-viewer"
+      class="reveal-section py-20 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto"
+    >
+      <div class="glass-panel p-6 sm:p-10 space-y-6 border-electricCyan/30">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="font-mono text-xs tracking-[0.22em] text-electricCyan uppercase">MEDIA // XEM VIDEO</span>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold mt-1 text-iceWhite">
+              KHU VỰC XEM VIDEO
+            </h2>
+          </div>
+          <span class="font-mono text-xs text-softGray">HỖ TRỢ LINK YOUTUBE / FILE VIDEO</span>
+        </div>
+
+        <!-- Input bar to load a video URL or file -->
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input
+            id="video-url-input"
+            type="url"
+            placeholder="Dán liên kết video YouTube hoặc đường dẫn file .mp4 tại đây..."
+            aria-label="Đường dẫn video"
+            class="flex-1 px-4 py-3 rounded-xl bg-deepSpace/80 border border-white/15 text-sm text-iceWhite placeholder:text-softGray/70 focus:outline-none focus:border-electricCyan"
+          />
+          <button
+            id="video-load-btn"
+            type="button"
+            class="btn-primary-ai px-6 py-3 rounded-xl font-display font-semibold text-sm whitespace-nowrap"
+          >
+            Phát video
+          </button>
+        </div>
+
+        <!-- Video Stage -->
+        <div
+          id="video-stage"
+          class="relative w-full aspect-video rounded-2xl bg-deepSpace/90 border border-white/12 overflow-hidden flex items-center justify-center"
+        >
+          <video
+            src="https://www.image2url.com/r2/default/videos/1796309535927-686bbea3-c53e-47a6-b59f-4606a016a9ad.mp4"
+            controls
+            playsinline
+            class="w-full h-full object-contain bg-black"
+          ></video>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 09 – KNOWLEDGE CHECK (INTERACTIVE QUIZ)
+         ======================================================================= -->
+    <section
+      id="quiz"
+      class="reveal-section py-24 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto"
+    >
+      <div class="text-center max-w-2xl mx-auto mb-10 stagger-item">
+        <span class="font-mono text-xs tracking-[0.22em] text-electricCyan uppercase">09 // ĐÁNH GIÁ HIỂU BIẾT</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold mt-2 text-iceWhite">
+          KIỂM TRA KIẾN THỨC AI
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-softGray">
+          Thử thách bản thân với 9 câu hỏi trắc nghiệm về lịch sử và thành tựu trí tuệ nhân tạo trong chương trình Lịch sử 10.
+        </p>
+      </div>
+
+      <div id="quiz-card" class="stagger-item glass-panel p-6 sm:p-10">
+        <!-- Progress Header -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span id="quiz-progress-label" class="font-mono text-xs sm:text-sm text-electricCyan">
+            CÂU HỎI 1 / 9
+          </span>
+          <span id="quiz-score-live" class="font-mono text-xs sm:text-sm text-softGray">
+            ĐIỂM: 0
+          </span>
+        </div>
+
+        <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden mb-8">
+          <div
+            id="quiz-progress-bar"
+            class="h-full w-[11%] rounded-full bg-gradient-to-r from-electricCyan to-holographicPurple transition-all duration-400"
+          ></div>
+        </div>
+
+        <!-- Question Container -->
+        <div id="quiz-question-view">
+          <h3 id="quiz-question-text" class="font-display text-lg sm:text-2xl font-semibold text-iceWhite leading-snug mb-6"></h3>
+          <div id="quiz-options-list" class="space-y-3"></div>
+
+          <!-- Feedback Box (hidden until an answer is chosen) -->
+          <div
+            id="quiz-feedback-box"
+            class="hidden mt-6 p-4 sm:p-5 rounded-2xl border transition-all duration-300"
+            role="status"
+          >
+            <p id="quiz-feedback-status" class="font-display font-bold text-sm sm:text-base mb-1"></p>
+            <p id="quiz-feedback-explanation" class="text-xs sm:text-sm text-iceWhite/90 leading-relaxed"></p>
+          </div>
+
+          <div class="mt-7 flex items-center justify-end">
+            <button
+              id="quiz-next-btn"
+              type="button"
+              disabled
+              class="btn-primary-ai disabled:opacity-40 disabled:pointer-events-none inline-flex items-center gap-2 px-6 py-3 rounded-xl font-display font-semibold text-sm"
+            >
+              <span id="quiz-next-label">Câu tiếp theo</span>
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Final Summary View -->
+        <div id="quiz-result-view" class="hidden text-center py-4 space-y-5">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-electricCyan/15 border border-electricCyan/40 flex items-center justify-center text-electricCyan shadow-cyanGlow">
+            <i data-lucide="award" class="w-8 h-8"></i>
+          </div>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-iceWhite">
+            HOÀN THÀNH BÀI KIỂM TRA
+          </h3>
+          <p id="quiz-final-score" class="font-mono text-2xl sm:text-3xl font-bold text-gradient-ai"></p>
+          <p id="quiz-final-comment" class="text-sm sm:text-base text-softGray max-w-lg mx-auto leading-relaxed"></p>
+          <div class="pt-2">
+            <button
+              id="quiz-restart-btn"
+              type="button"
+              class="btn-primary-ai inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl font-display font-semibold text-sm"
+            >
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+              <span>Làm lại bài kiểm tra</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 10 – FINAL EXPERIENCE & ACADEMIC REFERENCES
+         ======================================================================= -->
+    <section
+      id="final-experience"
+      class="reveal-section py-24 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto"
+    >
+      <div class="glass-panel p-8 sm:p-14 text-center space-y-6 border-electricCyan/30">
+        <span class="font-mono text-xs tracking-[0.24em] text-electricCyan uppercase">10 // THÔNG ĐIỆP KẾT THÚC</span>
+
+        <h2 class="stagger-item font-display text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight text-iceWhite max-w-4xl mx-auto">
+          THE FUTURE IS NOT SOMETHING WE WAIT FOR. <span class="text-gradient-ai">IT IS SOMETHING WE CREATE.</span>
+        </h2>
+
+        <p class="stagger-item text-sm sm:text-lg text-softGray max-w-3xl mx-auto leading-relaxed">
+          Trí tuệ nhân tạo là một trong những thành tựu nổi bật của Cách mạng công nghiệp lần thứ tư. Nhưng chính con người mới là chủ thể định hướng tương lai của công nghệ.
+        </p>
+
+        <div class="stagger-item pt-3">
+          <a
+            href="#hero"
+            class="btn-primary-ai inline-flex items-center gap-2.5 px-8 py-4 rounded-2xl font-display font-semibold text-sm sm:text-base tracking-wide"
+          >
+            <span>EXPLORE THE FUTURE</span>
+            <i data-lucide="sparkles" class="w-4 h-4 text-electricCyan"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Academic References (Part X Requirement) -->
+      <div class="stagger-item mt-12 glass-panel p-6 sm:p-8">
+        <div class="flex items-center gap-2.5 mb-4">
+          <i data-lucide="book-marked" class="w-5 h-5 text-electricCyan"></i>
+          <h3 class="font-display text-lg sm:text-xl font-bold text-iceWhite">
+            Nguồn tham khảo học thuật &amp; lịch sử
+          </h3>
+        </div>
+        <ul class="space-y-2.5 text-xs sm:text-sm text-softGray leading-relaxed">
+          <li>
+            • <strong class="text-iceWhite">Chương trình Giáo dục phổ thông môn Lịch sử (Lớp 10):</strong> Chuyên đề học tập về các cuộc Cách mạng công nghiệp và thành tựu của Cách mạng công nghiệp lần thứ tư.
+          </li>
+          <li>
+            • <strong class="text-iceWhite">Turing, A. M. (1950):</strong> <em>Computing Machinery and Intelligence</em>, Mind, Vol. 59, Issue 236, pp. 433–460.
+          </li>
+          <li>
+            • <strong class="text-iceWhite">Dartmouth Summer Research Project on Artificial Intelligence (1956):</strong> Hồ sơ lịch sử đánh dấu sự hình thành lĩnh vực nghiên cứu trí tuệ nhân tạo.
+          </li>
+          <li>
+            • <strong class="text-iceWhite">Stanford University HAI &amp; UNESCO:</strong> Các báo cáo tổng quan khoa học về lịch sử phát triển AI, AI tạo sinh và định hướng phát triển AI có trách nhiệm vì con người.
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       FOOTER
+       ========================================================================= -->
+  <footer class="relative z-10 border-t border-white/10 bg-midnightNavy/80 backdrop-blur-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-softGray">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono">
+        <span class="text-iceWhite font-bold">AI DIGITAL MUSEUM.</span>
+        <span>Lịch sử 10.</span>
+        <span>Chủ đề: Cách mạng công nghiệp lần thứ tư.</span>
+        <span class="text-electricCyan">Nội dung chuyên sâu: Trí tuệ nhân tạo.</span>
+      </div>
+      <div class="font-mono text-xs text-softGray/80">
+        NEURAL FUTURE EXHIBITION
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       GLASSMORPHISM DETAIL MODAL (Used for AI Domains, Timeline, Bento, Domains)
+       ========================================================================= -->
+  <div
+    id="detail-modal"
+    class="fixed inset-0 z-[90] hidden items-center justify-center p-4 modal-backdrop opacity-0 transition-opacity duration-300"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div
+      id="detail-modal-card"
+      class="relative w-full max-w-2xl glass-panel p-6 sm:p-8 border-electricCyan/40 scale-95 transition-transform duration-300 max-h-[88vh] overflow-y-auto"
+    >
+      <div class="flex items-start justify-between gap-4 mb-5">
+        <div>
+          <span id="modal-badge" class="font-mono text-xs tracking-widest text-electricCyan uppercase"></span>
+          <h3 id="modal-title" class="font-display text-2xl sm:text-3xl font-bold text-iceWhite mt-1"></h3>
+        </div>
+        <button
+          id="modal-close-btn"
+          type="button"
+          aria-label="Đóng cửa sổ chi tiết"
+          class="p-2.5 rounded-xl bg-white/[0.06] border border-white/15 text-iceWhite hover:border-electricCyan hover:text-electricCyan transition-colors"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="modal-body" class="space-y-4 text-sm sm:text-base text-softGray leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       APPLICATION LOGIC & INTERACTIVE SYSTEMS
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -----------------------------------------------------------------------
+         1. DATA DEFINITIONS (AI-ONLY, HISTORICALLY ACCURATE FOR GRADE 10)
+         ----------------------------------------------------------------------- */
+      const AI_DOMAINS = [
+        {
+          id: 'ml',
+          code: 'MACHINE LEARNING',
+          title: 'Học máy',
+          icon: 'brain-circuit',
+          shortDesc: 'Thuật toán giúp hệ thống rút trích quy luật từ dữ liệu để đưa ra dự đoán mà không cần lập trình cứng mọi quy tắc.',
+          detail: 'Machine Learning (Học máy) là một phương pháp cốt lõi của AI, trong đó mô hình được huấn luyện trên tập dữ liệu mẫu để nhận diện mối liên hệ và dự đoán trên dữ liệu mới.',
+          examples: [
+            'Dự đoán nhu cầu tiêu thụ điện hoặc hàng hóa theo mùa dựa trên dữ liệu lịch sử.',
+            'Lọc thư rác và phát hiện giao dịch bất thường trong hệ thống tài chính.'
+          ]
+        },
+        {
+          id: 'dl',
+          code: 'DEEP LEARNING',
+          title: 'Học sâu',
+          icon: 'layers',
+          shortDesc: 'Sử dụng mạng nơ-ron nhân tạo nhiều tầng để xử lý dữ liệu phức tạp như hình ảnh, âm thanh và ngôn ngữ.',
+          detail: 'Deep Learning (Học sâu) là một nhánh của học máy sử dụng các kiến trúc mạng nơ-ron nhiều lớp, giúp trích xuất đặc trưng phân cấp từ lượng dữ liệu lớn.',
+          examples: [
+            'Nhận diện mẫu hình ảnh trong phân tích dữ liệu khoa học và y khoa.',
+            'Nhận dạng giọng nói và chuyển đổi âm thanh sang văn bản.'
+          ]
+        },
+        {
+          id: 'cv',
+          code: 'COMPUTER VISION',
+          title: 'Thị giác máy tính',
+          icon: 'scan-eye',
+          shortDesc: 'Giúp máy tính phân tích, hiểu thông tin từ hình ảnh và video để nhận diện vật thể hoặc đặc điểm thị giác.',
+          detail: 'Computer Vision (Thị giác máy tính) cho phép hệ thống trích xuất thông tin có ý nghĩa từ ảnh số và luồng video phục vụ nhận diện, đo đếm và kiểm tra.',
+          examples: [
+            'Kiểm tra lỗi bề mặt sản phẩm trên dây chuyền sản xuất.',
+            'Phân loại ảnh vệ tinh hỗ trợ theo dõi lớp phủ thực vật và địa lý.'
+          ]
+        },
+        {
+          id: 'nlp',
+          code: 'NATURAL LANGUAGE PROCESSING',
+          title: 'Xử lý ngôn ngữ tự nhiên',
+          icon: 'languages',
+          shortDesc: 'Cho phép máy tính phân tích, hiểu, dịch và tạo ra ngôn ngữ con người nói hoặc viết.',
+          detail: 'Natural Language Processing (NLP – Xử lý ngôn ngữ tự nhiên) kết hợp ngôn ngữ học tính toán và mô hình thống kê/nơ-ron để làm việc với văn bản và lời nói.',
+          examples: [
+            'Dịch thuật tự động và tóm tắt tài liệu học tập, nghiên cứu.',
+            'Trợ lý hỏi - đáp và tìm kiếm thông minh theo ngữ cảnh.'
+          ]
+        },
+        {
+          id: 'genai',
+          code: 'GENERATIVE AI',
+          title: 'AI tạo sinh',
+          icon: 'sparkles',
+          shortDesc: 'Tạo ra nội dung mới như văn bản, hình ảnh, âm thanh, video hoặc đoạn mã dựa trên dữ liệu đã học và yêu cầu đầu vào.',
+          detail: 'Generative AI (AI tạo sinh) học phân phối quy luật từ dữ liệu huấn luyện để tổng hợp nội dung mới theo gợi ý (prompt) của người dùng, đòi hỏi kiểm chứng thông tin cẩn trọng.',
+          examples: [
+            'Hỗ trợ phác thảo dàn ý, giải thích khái niệm hoặc tạo hình ảnh minh họa ý tưởng.',
+            'Hỗ trợ viết và kiểm tra mã lập trình cơ bản.'
+          ]
+        }
+      ];
+
+      const TIMELINE_MILESTONES = [
+        {
+          year: '1950',
+          title: 'ALAN TURING',
+          subtitle: 'Đề xuất phép thử đánh giá hành vi thông minh của máy tính',
+          summary: 'Alan Turing đề xuất một phương pháp đánh giá khả năng thể hiện hành vi thông minh của máy tính, sau này thường được gọi là Turing Test.',
+          context: 'Trong bài báo "Computing Machinery and Intelligence" (1950), Turing đặt nền tảng triết học và khái niệm quan trọng về việc máy móc có thể mô phỏng hành vi thông minh trong giao tiếp.',
+          tag: 'NỀN TẢNG LÝ THUYẾT'
+        },
+        {
+          year: '1956',
+          title: 'THE BIRTH OF AI',
+          subtitle: 'Hội thảo Dartmouth và sự hình thành lĩnh vực nghiên cứu độc lập',
+          summary: 'Hội thảo Dartmouth đánh dấu sự hình thành AI như một lĩnh vực nghiên cứu độc lập. Thuật ngữ Artificial Intelligence được đề xuất trong giai đoạn này.',
+          context: 'Các nhà khoa học quy tụ tại Đại học Dartmouth (Hoa Kỳ) năm 1956, đặt viên gạch đầu tiên cho AI như một ngành nghiên cứu riêng biệt với mục tiêu mô phỏng các khía cạnh của trí tuệ.',
+          tag: 'KHAI SINH LĨNH VỰC'
+        },
+        {
+          year: '1997',
+          title: 'DEEP BLUE',
+          subtitle: 'Chiến thắng cờ vua lịch sử trước nhà vô địch thế giới',
+          summary: 'Máy tính Deep Blue của IBM đánh bại nhà vô địch cờ vua thế giới Garry Kasparov trong một trận đấu chính thức.',
+          context: 'Deep Blue kết hợp phần cứng tính toán chuyên dụng và thuật toán tìm kiếm nước đi tốc độ cao, cho thấy khả năng tính toán phương án vượt trội trong trò chơi trí tuệ có quy tắc rõ ràng.',
+          tag: 'TÍNH TOÁN CHIẾN LƯỢC'
+        },
+        {
+          year: '2012',
+          title: 'DEEP LEARNING BREAKTHROUGH',
+          subtitle: 'AlexNet và bước ngoặt thị giác máy tính hiện đại',
+          summary: 'AlexNet tạo dấu ấn lớn trong cuộc thi nhận dạng hình ảnh ImageNet, góp phần thúc đẩy sự phát triển của học sâu.',
+          context: 'Nhờ tận dụng GPU và tập dữ liệu lớn ImageNet, mạng nơ-ron tích chập sâu giảm mạnh sai số nhận diện ảnh, mở đường cho sự bùng nổ của Deep Learning trong kỷ nguyên Cách mạng công nghiệp 4.0.',
+          tag: 'BỨT PHÁ HỌC SÂU'
+        },
+        {
+          year: '2016',
+          title: 'ALPHAGO',
+          subtitle: 'Chinh phục bài toán cờ vây phức tạp',
+          summary: 'AlphaGo của DeepMind đánh bại kỳ thủ cờ vây hàng đầu Lee Sedol, thể hiện sức mạnh của AI trong những bài toán phức tạp.',
+          context: 'Cờ vây có không gian trạng thái bàn cờ khổng lồ khiến cách tìm kiếm vét cạn truyền thống khó khả thi; AlphaGo kết hợp mạng nơ-ron sâu và học tăng cường để đánh giá thế cờ.',
+          tag: 'HỌC SÂU & TĂNG CƯỜNG'
+        },
+        {
+          year: '2022',
+          title: 'GENERATIVE AI BOOM',
+          subtitle: 'Tương tác ngôn ngữ tự nhiên lan tỏa rộng rãi',
+          summary: 'ChatGPT ra mắt công chúng, đưa AI tạo sinh và khả năng tương tác bằng ngôn ngữ tự nhiên đến gần hơn với đông đảo người dùng.',
+          context: 'Người dùng phổ thông có thể đối thoại, đặt câu hỏi, tóm tắt hoặc soạn thảo nội dung trực tiếp bằng ngôn ngữ tự nhiên, thúc đẩy thảo luận sâu rộng về giáo dục, bản quyền và độ tin cậy thông tin.',
+          tag: 'AI TẠO SINH PHỔ CẬP'
+        },
+        {
+          year: '2023–2026',
+          title: 'MULTIMODAL AI',
+          subtitle: 'Tích hợp đa phương thức và hỗ trợ tác vụ phức hợp',
+          summary: 'Các hệ thống AI ngày càng có khả năng xử lý kết hợp văn bản, hình ảnh, âm thanh và video, đồng thời hỗ trợ nhiều nhiệm vụ phức tạp hơn.',
+          context: 'Trong bối cảnh Cách mạng công nghiệp lần thứ tư, AI đa phương thức mở rộng khả năng hiểu ngữ cảnh liên thông giữa nhiều dạng dữ liệu, đồng thời đặt ra yêu cầu cao về an toàn, minh bạch và kiểm soát rủi ro.',
+          tag: 'ĐA PHƯƠNG THỨC HIỆN ĐẠI'
+        }
+      ];
+
+      const BREAKTHROUGH_ITEMS = [
+        {
+          num: '01',
+          spanClass: 'lg:col-span-3',
+          icon: 'cpu',
+          title: 'MACHINE LEARNING',
+          desc: 'Máy tính học từ dữ liệu để nhận diện quy luật và đưa ra dự đoán.',
+          detail: 'Thay vì lập trình từng trường hợp thủ công, mô hình học máy điều chỉnh tham số dựa trên dữ liệu huấn luyện để khái quát hóa cho các trường hợp mới.'
+        },
+        {
+          num: '02',
+          spanClass: 'lg:col-span-3',
+          icon: 'network',
+          title: 'DEEP LEARNING',
+          desc: 'Sử dụng mạng nơ-ron nhiều lớp để xử lý những dữ liệu phức tạp như hình ảnh, âm thanh và ngôn ngữ.',
+          detail: 'Các tầng xử lý liên tiếp giúp hệ thống biến đổi dữ liệu thô thành biểu diễn đặc trưng ngày càng trừu tượng và chính xác hơn.'
+        },
+        {
+          num: '03',
+          spanClass: 'lg:col-span-2',
+          icon: 'eye',
+          title: 'COMPUTER VISION',
+          desc: 'Cho phép máy tính phân tích hình ảnh và video, hỗ trợ nhận diện vật thể, khuôn mặt và các đặc điểm thị giác.',
+          detail: 'Ứng dụng rộng rãi trong kiểm định công nghiệp, phân tích ảnh khoa học, bản đồ số và hỗ trợ quan sát.'
+        },
+        {
+          num: '04',
+          spanClass: 'lg:col-span-2',
+          icon: 'message-square-text',
+          title: 'NATURAL LANGUAGE PROCESSING',
+          desc: 'Giúp máy tính phân tích, hiểu và tạo ngôn ngữ của con người.',
+          detail: 'Hỗ trợ dịch thuật, phân loại văn bản, trích xuất thông tin và giao tiếp người - máy tự nhiên hơn.'
+        },
+        {
+          num: '05',
+          spanClass: 'lg:col-span-2',
+          icon: 'wand-2',
+          title: 'GENERATIVE AI',
+          desc: 'Có thể tạo ra văn bản, hình ảnh, âm thanh, video và mã lập trình dựa trên yêu cầu đầu vào.',
+          detail: 'Mở ra công cụ hỗ trợ sáng tạo và năng suất mới, đồng thời cần đối chiếu nguồn tin để tránh thông tin sai lệch.'
+        },
+        {
+          num: '06',
+          spanClass: 'lg:col-span-6',
+          icon: 'line-chart',
+          title: 'INTELLIGENT DECISION SUPPORT',
+          desc: 'Hỗ trợ phân tích lượng lớn dữ liệu và cung cấp thông tin phục vụ quá trình ra quyết định.',
+          detail: 'Trong quản trị, khoa học và sản xuất hiện đại, AI đóng vai trò hệ thống gợi ý và phân tích kịch bản để con người cân nhắc trước khi quyết định cuối cùng.'
+        }
+      ];
+
+      const WORLD_DOMAINS = [
+        {
+          id: 'medical',
+          label: 'Y TẾ',
+          icon: 'heart-pulse',
+          accent: 'text-electricCyan',
+          headline: 'Trí tuệ nhân tạo trong Y tế',
+          summary: 'Hỗ trợ phân tích dữ liệu y sinh và nâng cao hiệu quả hỗ trợ chẩn đoán, nghiên cứu.',
+          points: [
+            'Hỗ trợ phân tích hình ảnh y khoa.',
+            'Hỗ trợ phát hiện dấu hiệu bất thường.',
+            'Hỗ trợ nghiên cứu thuốc.',
+            'Hỗ trợ bác sĩ đưa ra quyết định.'
+          ],
+          deepNote: 'Trong y tế, AI hỗ trợ sàng lọc và phân tích dữ liệu nhanh chóng nhưng quyết định điều trị luôn thuộc về đội ngũ y bác sĩ có chuyên môn và đạo đức nghề nghiệp.'
+        },
+        {
+          id: 'education',
+          label: 'GIÁO DỤC',
+          icon: 'graduation-cap',
+          accent: 'text-holographicPurple',
+          headline: 'Trí tuệ nhân tạo trong Giáo dục',
+          summary: 'Mở rộng phương thức tiếp cận tri thức, luyện tập và hỗ trợ dạy - học.',
+          points: [
+            'Cá nhân hóa việc học.',
+            'Hỗ trợ giải thích kiến thức.',
+            'Hỗ trợ giáo viên xây dựng tài liệu.',
+            'Hỗ trợ học ngoại ngữ.'
+          ],
+          deepNote: 'Học sinh sử dụng AI nên rèn luyện tư duy phản biện, đối chiếu sách giáo khoa và tài liệu chuẩn để biến công nghệ thành công cụ học tập hiệu quả.'
+        },
+        {
+          id: 'industry',
+          label: 'CÔNG NGHIỆP',
+          icon: 'factory',
+          accent: 'text-electricCyan',
+          headline: 'Trí tuệ nhân tạo trong Công nghiệp',
+          summary: 'Nâng cao độ ổn định vận hành, chất lượng sản phẩm và hiệu quả tối ưu hóa.',
+          points: [
+            'Dự đoán lỗi thiết bị.',
+            'Kiểm tra chất lượng sản phẩm bằng thị giác máy tính.',
+            'Tối ưu hóa quy trình sản xuất.',
+            'Hỗ trợ phân tích dữ liệu vận hành.'
+          ],
+          deepNote: 'Nhờ phân tích cảm biến và hình ảnh sản phẩm, doanh nghiệp có thể phát hiện sớm dấu hiệu hao mòn thiết bị và giảm lãng phí tài nguyên.'
+        },
+        {
+          id: 'transport',
+          label: 'GIAO THÔNG',
+          icon: 'navigation',
+          accent: 'text-neonBlue',
+          headline: 'Trí tuệ nhân tạo trong Giao thông',
+          summary: 'Hỗ trợ điều phối luồng di chuyển, dự báo mật độ và nâng cao an toàn.',
+          points: [
+            'Phân tích tình hình giao thông.',
+            'Hỗ trợ hệ thống lái xe tự động.',
+            'Dự đoán lưu lượng phương tiện.'
+          ],
+          deepNote: 'Các mô hình dự báo lưu lượng giúp điều chỉnh lộ trình và giảm ùn tắc cục bộ ở các khu vực đô thị đông dân cư.'
+        },
+        {
+          id: 'life',
+          label: 'ĐỜI SỐNG',
+          icon: 'smartphone',
+          accent: 'text-holographicPurple',
+          headline: 'Trí tuệ nhân tạo trong Đời sống',
+          summary: 'Hiện diện trong các tiện ích hằng ngày giúp tìm kiếm, giao tiếp và sáng tạo thuận tiện hơn.',
+          points: [
+            'Trợ lý ảo.',
+            'Dịch thuật tự động.',
+            'Tìm kiếm thông minh.',
+            'Sáng tạo nội dung.'
+          ],
+          deepNote: 'Từ gợi ý tuyến đường, dịch tài liệu đến hỗ trợ phác thảo ý tưởng, AI trở thành lớp công cụ quen thuộc trong đời sống số.'
+        }
+      ];
+
+      const PIPELINE_STEPS = [
+        {
+          step: '01',
+          key: 'DATA INPUT',
+          title: 'DATA INPUT',
+          viName: 'Tiếp nhận dữ liệu',
+          icon: 'database',
+          desc: 'AI tiếp nhận dữ liệu.',
+          detail: 'Hệ thống thu thập thông tin đầu vào như văn bản, hình ảnh, âm thanh hoặc số liệu đo lường.',
+          example: 'Ví dụ: Thu thập hàng nghìn bức ảnh lá cây khỏe mạnh và lá cây có dấu hiệu sâu bệnh để phục vụ bài toán nhận diện.'
+        },
+        {
+          step: '02',
+          key: 'DATA PROCESSING',
+          title: 'DATA PROCESSING',
+          viName: 'Xử lý và chuẩn bị dữ liệu',
+          icon: 'sliders',
+          desc: 'Dữ liệu được xử lý và chuẩn bị.',
+          detail: 'Dữ liệu thô thường thiếu đồng nhất hoặc nhiễu nên cần được làm sạch, chuẩn hóa kích thước, định dạng và gán nhãn phù hợp.',
+          example: 'Ví dụ: Chuẩn hóa độ phân giải ảnh, loại bỏ ảnh mờ và phân loại rõ từng nhóm trước khi đưa vào huấn luyện.'
+        },
+        {
+          step: '03',
+          key: 'LEARNING',
+          title: 'LEARNING',
+          viName: 'Mô hình học quy luật',
+          icon: 'brain',
+          desc: 'Mô hình học cách nhận diện các quy luật từ dữ liệu.',
+          detail: 'Thuật toán tối ưu hóa các tham số bên trong mô hình để nhận biết đặc trưng và quy luật lặp lại trong tập dữ liệu.',
+          example: 'Ví dụ: Mô hình học cách phân biệt đặc điểm màu sắc và hình dạng giữa các nhóm đối tượng đã được gán nhãn.'
+        },
+        {
+          step: '04',
+          key: 'INFERENCE',
+          title: 'INFERENCE',
+          viName: 'Suy luận và dự đoán',
+          icon: 'zap',
+          desc: 'Mô hình sử dụng những gì đã học để tạo dự đoán hoặc kết quả.',
+          detail: 'Khi gặp dữ liệu mới chưa từng thấy trong quá trình huấn luyện, mô hình áp dụng quy luật đã học để tính toán xác suất hoặc dự đoán.',
+          example: 'Ví dụ: Khi đưa một bức ảnh mới vào, mô hình tính toán mức độ phù hợp với từng lớp đã học.'
+        },
+        {
+          step: '05',
+          key: 'OUTPUT',
+          title: 'OUTPUT',
+          viName: 'Xuất kết quả cho người dùng',
+          icon: 'file-check-2',
+          desc: 'Đưa ra kết quả cho người sử dụng.',
+          detail: 'Kết quả được trình bày dưới dạng nhãn phân loại, câu trả lời văn bản, bản dịch, gợi ý hoặc hình ảnh phục vụ người dùng.',
+          example: 'Ví dụ: Hiển thị kết quả nhận diện, bản dịch hoặc thông tin tóm tắt trên màn hình để người dùng tham khảo.'
+        }
+      ];
+
+      const QUIZ_QUESTIONS = [
+        {
+          q: 'Câu 1: Hội thảo nào đánh dấu sự hình thành AI như một lĩnh vực nghiên cứu độc lập?',
+          options: [
+            'A. Hội thảo Dartmouth năm 1956.',
+            'B. Hội thảo Paris năm 1970.',
+            'C. Hội thảo London năm 1980.',
+            'D. Hội thảo Tokyo năm 1990.'
+          ],
+          correct: 0,
+          explain: 'Hội thảo Dartmouth năm 1956 đánh dấu sự ra đời của AI như một lĩnh vực nghiên cứu độc lập và thuật ngữ Artificial Intelligence được đề xuất trong giai đoạn này.'
+        },
+        {
+          q: 'Câu 2: Deep Blue nổi tiếng nhờ thành tựu nào?',
+          options: [
+            'A. Tạo ra hình ảnh.',
+            'B. Đánh bại nhà vô địch cờ vua Garry Kasparov.',
+            'C. Dịch tự động.',
+            'D. Điều khiển robot.'
+          ],
+          correct: 1,
+          explain: 'Năm 1997, hệ thống máy tính Deep Blue của IBM đã giành chiến thắng trước nhà vô địch cờ vua thế giới Garry Kasparov trong một trận đấu chính thức.'
+        },
+        {
+          q: 'Câu 3: Công nghệ nào cho phép AI tạo ra nội dung mới như văn bản và hình ảnh?',
+          options: [
+            'A. Generative AI.',
+            'B. Database.',
+            'C. Computer Hardware.',
+            'D. Operating System.'
+          ],
+          correct: 0,
+          explain: 'Generative AI (AI tạo sinh) có khả năng tạo ra nội dung mới như văn bản, hình ảnh, âm thanh, video hoặc mã lập trình dựa trên dữ liệu đã học và yêu cầu đầu vào.'
+        },
+        {
+          q: 'Câu 4: Ai là người đề xuất phương pháp đánh giá hành vi thông minh của máy tính năm 1950, thường gọi là Turing Test?',
+          options: [
+            'A. Alan Turing.',
+            'B. Lee Sedol.',
+            'C. Garry Kasparov.',
+            'D. John von Neumann.'
+          ],
+          correct: 0,
+          explain: 'Năm 1950, nhà toán học và khoa học máy tính người Anh Alan Turing đã đề xuất phép thử đánh giá khả năng thể hiện hành vi thông minh của máy tính.'
+        },
+        {
+          q: 'Câu 5: Sự kiện năm 2012 gắn liền với AlexNet và ImageNet có ý nghĩa gì?',
+          options: [
+            'A. Tạo dấu ấn lớn trong nhận dạng hình ảnh và thúc đẩy học sâu (Deep Learning).',
+            'B. Phát minh ra bóng bán dẫn đầu tiên.',
+            'C. Kết thúc kỷ nguyên máy tính điện tử.',
+            'D. Thay thế hoàn toàn mọi hoạt động nghiên cứu khoa học.'
+          ],
+          correct: 0,
+          explain: 'Năm 2012, AlexNet tạo bước ngoặt trong cuộc thi nhận dạng hình ảnh ImageNet, góp phần thúc đẩy mạnh mẽ sự phát triển của Deep Learning.'
+        },
+        {
+          q: 'Câu 6: Năm 2016, AlphaGo của DeepMind được nhắc đến rộng rãi nhờ thành tựu nào?',
+          options: [
+            'A. Đánh bại kỳ thủ cờ vây hàng đầu Lee Sedol.',
+            'B. Chế tạo máy hơi nước đầu tiên.',
+            'C. Xây dựng mạng lưới cáp quang xuyên đại dương.',
+            'D. Sáng chế ngôn ngữ máy tính đầu tiên.'
+          ],
+          correct: 0,
+          explain: 'AlphaGo đánh bại kỳ thủ cờ vây Lee Sedol năm 2016, minh chứng khả năng xử lý các bài toán có không gian trạng thái phức tạp.'
+        },
+        {
+          q: 'Câu 7: Nhận định nào đúng về mối quan hệ giữa lịch sử AI và Cách mạng công nghiệp lần thứ tư?',
+          options: [
+            'A. AI có lịch sử nghiên cứu từ giữa thế kỷ XX và phát triển mạnh mẽ trong bối cảnh Cách mạng công nghiệp lần thứ tư.',
+            'B. AI chỉ mới xuất hiện lần đầu tiên sau năm 2020.',
+            'C. AI không liên quan đến dữ liệu và thuật toán.',
+            'D. AI đã có ý thức và cảm xúc giống hệt con người.'
+          ],
+          correct: 0,
+          explain: 'AI hình thành nền tảng từ giữa thế kỷ XX (như năm 1950, 1956) và có bước phát triển mạnh mẽ trong Cách mạng công nghiệp lần thứ tư nhờ dữ liệu, tính toán và thuật toán hiện đại.'
+        },
+        {
+          q: 'Câu 8: Lĩnh vực nào tập trung giúp máy tính phân tích, hiểu và tạo ngôn ngữ của con người?',
+          options: [
+            'A. Natural Language Processing (Xử lý ngôn ngữ tự nhiên).',
+            'B. ổ cứng lưu trữ ngoài.',
+            'C. Màn hình tinh thể lỏng.',
+            'D. Hệ thống làm mát.'
+          ],
+          correct: 0,
+          explain: 'Natural Language Processing (NLP – Xử lý ngôn ngữ tự nhiên) chuyên nghiên cứu giúp máy tính phân tích, hiểu và tạo ra ngôn ngữ của con người.'
+        },
+        {
+          q: 'Câu 9: Khi sử dụng AI trong học tập và đời sống, thái độ khoa học và có trách nhiệm là gì?',
+          options: [
+            'A. Tận dụng cơ hội hỗ trợ học tập, đồng thời kiểm chứng thông tin và lưu ý các thách thức như sai lệch dữ liệu, quyền riêng tư hay tin giả.',
+            'B. Tin tưởng tuyệt đối mọi kết quả mà không cần kiểm tra.',
+            'C. Coi AI là yếu tố thay thế hoàn toàn tư duy của con người.',
+            'D. Bỏ qua mọi vấn đề về bản quyền và đạo đức.'
+          ],
+          correct: 0,
+          explain: 'Phát triển và sử dụng AI an toàn, có trách nhiệm đòi hỏi khai thác lợi ích đi kèm kiểm chứng thông tin và nhận diện các thách thức thực tiễn.'
+        }
+      ];
+
+      /* -----------------------------------------------------------------------
+         2. RENDER SECTIONS DYNAMICALLY
+         ----------------------------------------------------------------------- */
+      function renderAIDomains() {
+        const topContainer = document.getElementById('ai-domain-cards-top');
+        const bottomContainer = document.getElementById('ai-domain-cards-bottom');
+        if (!topContainer || !bottomContainer) return;
+
+        const buildCardHTML = (item, idx) => `
+          <article
+            class="stagger-item glass-panel p-6 flex flex-col justify-between"
+            style="transition-delay: ${idx * 80}ms"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-11 h-11 rounded-2xl bg-electricCyan/10 border border-electricCyan/30 flex items-center justify-center text-electricCyan">
+                  <i data-lucide="${item.icon}" class="w-5 h-5"></i>
+                </div>
+                <span class="font-mono text-[11px] text-softGray tracking-wider">${item.code}</span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-iceWhite mb-2">${item.title}</h3>
+              <p class="text-sm text-softGray leading-relaxed">${item.shortDesc}</p>
+            </div>
+
+            <div class="pt-5 mt-5 border-t border-white/10">
+              <button
+                type="button"
+                data-open-ai-domain="${item.id}"
+                class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-electricCyan hover:text-iceWhite transition-colors"
+              >
+                <span>Xem chi tiết</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </article>
+        `;
+
+        topContainer.innerHTML = AI_DOMAINS.slice(0, 3).map((d, i) => buildCardHTML(d, i)).join('');
+        bottomContainer.innerHTML = AI_DOMAINS.slice(3, 5).map((d, i) => buildCardHTML(d, i + 3)).join('');
+
+        // Append a focused academic clarification card as the 3rd item in the bottom row on desktop
+        bottomContainer.innerHTML += `
+          <article
+            class="stagger-item glass-panel p-6 flex flex-col justify-between md:col-span-2 lg:col-span-1 border-holographicPurple/30"
+            style="transition-delay: 400ms"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-11 h-11 rounded-2xl bg-holographicPurple/15 border border-holographicPurple/35 flex items-center justify-center text-holographicPurple">
+                  <i data-lucide="compass" class="w-5 h-5"></i>
+                </div>
+                <span class="font-mono text-[11px] text-holographicPurple tracking-wider">LƯU Ý HỌC THUẬT</span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-iceWhite mb-2">Các nhánh chuyên biệt</h3>
+              <p class="text-sm text-softGray leading-relaxed">
+                Mỗi công nghệ phục vụ một nhóm bài toán khác nhau. Hiểu rõ sự khác biệt giúp tránh nhầm lẫn khi học tập và nghiên cứu.
+              </p>
+            </div>
+            <div class="pt-5 mt-5 border-t border-white/10 font-mono text-xs text-electricCyan">
+              AI ≠ ML ≠ DL (Các khái niệm liên quan)
+            </div>
+          </article>
+        `;
+      }
+
+      function renderTimeline() {
+        const container = document.getElementById('timeline-items-container');
+        if (!container) return;
+
+        container.innerHTML = TIMELINE_MILESTONES.map((m, idx) => {
+          const isLeft = idx % 2 === 0;
+          return `
+            <div
+              class="timeline-node stagger-item relative pl-10 md:pl-0 md:grid md:grid-cols-2 md:gap-10 items-center"
+              data-milestone-index="${idx}"
+            >
+              <!-- Center Node Dot -->
+              <div
+                class="timeline-dot absolute left-2.5 md:left-1/2 top-7 md:top-1/2 -translate-x-1/2 md:-translate-y-1/2 w-4 h-4 rounded-full bg-midnightNavy border-2 border-white/30 z-20 transition-all duration-300"
+                aria-hidden="true"
+              ></div>
+
+              <!-- Card Placement -->
+              <div class="${isLeft ? 'md:col-start-1 md:pr-6' : 'md:col-start-2 md:pl-6'}">
+                <article
+                  class="timeline-card glass-panel p-6 cursor-pointer border-white/12 transition-all duration-350"
+                  data-open-timeline="${idx}"
+                >
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span class="inline-block px-3.5 py-1 rounded-full font-mono text-sm font-bold bg-electricCyan/15 border border-electricCyan/40 text-electricCyan">
+                      ${m.year}
+                    </span>
+                    <span class="font-mono text-[11px] tracking-wider text-holographicPurple uppercase">
+                      ${m.tag}
+                    </span>
+                  </div>
+
+                  <h3 class="font-display text-xl sm:text-2xl font-bold text-iceWhite">${m.title}</h3>
+                  <p class="text-xs sm:text-sm font-medium text-electricCyan/90 mt-1">${m.subtitle}</p>
+                  <p class="text-sm text-softGray mt-3 leading-relaxed">${m.summary}</p>
+
+                  <!-- Inline Historical SVG Illustration -->
+                  <div class="mt-4 p-3 rounded-xl bg-deepSpace/75 border border-white/10 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                      ${getTimelineSVG(idx)}
+                      <span class="text-xs text-softGray">Nhấn để mở tư liệu &amp; phân tích</span>
+                    </div>
+                    <i data-lucide="maximize-2" class="w-4 h-4 text-electricCyan"></i>
+                  </div>
+                </article>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function getTimelineSVG(idx) {
+        const colors = ['#00E5FF', '#8B5CFF', '#247BFF', '#00E5FF', '#8B5CFF', '#00E5FF', '#247BFF'];
+        const c = colors[idx % colors.length];
+        return `
+          <svg width="36" height="28" viewBox="0 0 36 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="1" y="1" width="34" height="26" rx="6" stroke="${c}" stroke-opacity="0.6" stroke-width="1.2"/>
+            <circle cx="11" cy="14" r="3" fill="${c}"/>
+            <path d="M14 14H22" stroke="${c}" stroke-width="1.4" stroke-dasharray="2 2"/>
+            <rect x="22" y="9" width="8" height="10" rx="2" stroke="${c}" stroke-width="1.2"/>
+          </svg>
+        `;
+      }
+
+      function renderBentoGrid() {
+        const container = document.getElementById('bento-grid-container');
+        if (!container) return;
+
+        container.innerHTML = BREAKTHROUGH_ITEMS.map((item, idx) => `
+          <article
+            class="stagger-item glass-panel p-6 sm:p-7 ${item.spanClass} flex flex-col justify-between"
+            style="transition-delay: ${idx * 75}ms"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <div class="w-11 h-11 rounded-2xl bg-white/[0.06] border border-electricCyan/30 flex items-center justify-center text-electricCyan">
+                  <i data-lucide="${item.icon}" class="w-5 h-5"></i>
+                </div>
+                <span class="font-mono text-sm font-bold text-holographicPurple">${item.num}</span>
+              </div>
+
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-iceWhite mb-2.5">
+                ${item.title}
+              </h3>
+              <p class="text-sm sm:text-base text-softGray leading-relaxed">
+                ${item.desc}
+              </p>
+            </div>
+
+            <div class="pt-5 mt-5 border-t border-white/10">
+              <button
+                type="button"
+                data-open-bento="${idx}"
+                class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-electricCyan hover:text-iceWhite transition-colors"
+              >
+                <span>Khám phá</span>
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      let activeDomainId = WORLD_DOMAINS[0].id;
+
+      function renderDomainTabsAndShowcase() {
+        const tabsContainer = document.getElementById('domain-tabs');
+        const showcaseContainer = document.getElementById('domain-showcase-card');
+        if (!tabsContainer || !showcaseContainer) return;
+
+        tabsContainer.innerHTML = WORLD_DOMAINS.map((d) => {
+          const active = d.id === activeDomainId;
+          return `
+            <button
+              type="button"
+              role="tab"
+              aria-selected="${active}"
+              data-select-domain="${d.id}"
+              class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl font-display text-xs sm:text-sm font-semibold transition-all duration-300 ${
+                active
+                  ? 'bg-electricCyan/20 border border-electricCyan text-iceWhite shadow-cyanGlow scale-[1.02]'
+                  : 'bg-white/[0.04] border border-white/12 text-softGray hover:text-iceWhite hover:border-white/25'
+              }"
+            >
+              <i data-lucide="${d.icon}" class="w-4 h-4 ${active ? 'text-electricCyan' : 'text-softGray'}"></i>
+              <span>${d.label}</span>
+            </button>
+          `;
+        }).join('');
+
+        const current = WORLD_DOMAINS.find((d) => d.id === activeDomainId) || WORLD_DOMAINS[0];
+
+        showcaseContainer.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Left Visual Holo Card -->
+            <div class="lg:col-span-5">
+              <div class="relative rounded-2xl p-6 sm:p-8 bg-gradient-to-br from-electricCyan/12 via-midnightNavy to-holographicPurple/15 border border-white/15 overflow-hidden">
+                <div class="flex items-center justify-between mb-6">
+                  <span class="font-mono text-xs tracking-widest uppercase text-electricCyan">
+                    LĨNH VỰC // ${current.label}
+                  </span>
+                  <span class="w-9 h-9 rounded-xl bg-white/[0.08] border border-white/15 flex items-center justify-center ${current.accent}">
+                    <i data-lucide="${current.icon}" class="w-5 h-5"></i>
+                  </span>
+                </div>
+
+                <!-- Geometric Holographic Diagram SVG -->
+                <svg class="w-full h-36 my-2" viewBox="0 0 320 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect x="8" y="8" width="304" height="114" rx="14" stroke="rgba(0,229,255,0.22)" stroke-dasharray="4 4"/>
+                  <circle cx="80" cy="65" r="24" stroke="#00E5FF" stroke-opacity="0.65" stroke-width="1.5"/>
+                  <circle cx="80" cy="65" r="9" fill="#00E5FF" fill-opacity="0.35"/>
+                  <line x1="104" y1="65" x2="196" y2="38" stroke="#00E5FF" stroke-opacity="0.5"/>
+                  <line x1="104" y1="65" x2="196" y2="92" stroke="#8B5CFF" stroke-opacity="0.6"/>
+                  <rect x="196" y="22" width="96" height="30" rx="8" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.18)"/>
+                  <rect x="196" y="76" width="96" height="30" rx="8" fill="rgba(255,255,255,0.05)" stroke="rgba(139,92,255,0.35)"/>
+                  <line x1="210" y1="37" x2="274" y2="37" stroke="#00E5FF" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="210" y1="91" x2="258" y2="91" stroke="#8B5CFF" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+
+                <p class="text-xs text-softGray font-mono mt-2">
+                  NHẤN NÚT BÊN PHẢI ĐỂ MỞ LỚP NỘI DUNG CHUYÊN SÂU
+                </p>
+              </div>
+            </div>
+
+            <!-- Right Points & Action -->
+            <div class="lg:col-span-7 space-y-5">
+              <div>
+                <h3 class="font-display text-2xl sm:text-3xl font-bold text-iceWhite">${current.headline}</h3>
+                <p class="text-sm sm:text-base text-softGray mt-2 leading-relaxed">${current.summary}</p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${current.points.map((pt) => `
+                  <div class="p-3.5 rounded-xl bg-white/[0.04] border border-white/10 flex items-start gap-2.5 text-sm text-iceWhite/95">
+                    <i data-lucide="check" class="w-4 h-4 text-electricCyan flex-shrink-0 mt-1"></i>
+                    <span>${pt}</span>
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="pt-2">
+                <button
+                  type="button"
+                  data-open-world-domain="${current.id}"
+                  class="btn-primary-ai inline-flex items-center gap-2 px-6 py-3 rounded-xl font-display font-semibold text-sm"
+                >
+                  <span>Mở lớp nội dung chi tiết</span>
+                  <i data-lucide="external-link" class="w-4 h-4 text-electricCyan"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      let activePipelineIndex = 0;
+
+      function renderPipeline() {
+        const grid = document.getElementById('pipeline-steps-grid');
+        const detailBox = document.getElementById('pipeline-detail-box');
+        if (!grid || !detailBox) return;
+
+        grid.innerHTML = PIPELINE_STEPS.map((s, idx) => {
+          const isActive = idx === activePipelineIndex;
+          return `
+            <button
+              type="button"
+              data-select-pipeline="${idx}"
+              class="text-left p-5 rounded-2xl border transition-all duration-300 ${
+                isActive
+                  ? 'bg-electricCyan/15 border-electricCyan shadow-cyanGlow -translate-y-1.5'
+                  : 'bg-white/[0.04] border-white/12 hover:border-white/30'
+              }"
+            >
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded-md ${
+                  isActive ? 'bg-electricCyan text-deepSpace' : 'bg-white/10 text-electricCyan'
+                }">${s.step}</span>
+                <i data-lucide="${s.icon}" class="w-4 h-4 ${isActive ? 'text-electricCyan' : 'text-softGray'}"></i>
+              </div>
+              <div class="font-display text-sm font-bold text-iceWhite tracking-wide">${s.title}</div>
+              <div class="text-xs text-softGray mt-1">${s.viName}</div>
+            </button>
+          `;
+        }).join('');
+
+        const cur = PIPELINE_STEPS[activePipelineIndex];
+        detailBox.innerHTML = `
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-white/10">
+            <div>
+              <span class="font-mono text-xs text-electricCyan uppercase">BƯỚC ${cur.step} // ${cur.title}</span>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-iceWhite mt-0.5">${cur.desc}</h3>
+            </div>
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-holographicPurple/15 border border-holographicPurple/35 font-mono text-xs text-holographicPurple">
+              <span>LUỒNG DỮ LIỆU ĐANG CHỌN</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-5 text-sm sm:text-base">
+            <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10">
+              <div class="font-mono text-xs text-electricCyan uppercase mb-1.5">GIẢI THÍCH BƯỚC</div>
+              <p class="text-softGray leading-relaxed">${cur.detail}</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white/[0.03] border border-electricCyan/20">
+              <div class="font-mono text-xs text-holographicPurple uppercase mb-1.5">VÍ DỤ THỰC TẾ MINH HỌA</div>
+              <p class="text-iceWhite/90 leading-relaxed">${cur.example}</p>
+            </div>
+          </div>
+        `;
+
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      /* -----------------------------------------------------------------------
+         3. GLASSMORPHISM MODAL HANDLER
+         ----------------------------------------------------------------------- */
+      const modal = document.getElementById('detail-modal');
+      const modalCard = document.getElementById('detail-modal-card');
+      const modalBadge = document.getElementById('modal-badge');
+      const modalTitle = document.getElementById('modal-title');
+      const modalBody = document.getElementById('modal-body');
+      const modalCloseBtn = document.getElementById('modal-close-btn');
+
+      function openDetailModal(badge, title, bodyHTML) {
+        if (!modal || !modalCard) return;
+        modalBadge.textContent = badge;
+        modalTitle.textContent = title;
+        modalBody.innerHTML = bodyHTML;
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        requestAnimationFrame(() => {
+          modal.classList.remove('opacity-0');
+          modalCard.classList.remove('scale-95');
+          modalCard.classList.add('scale-100');
+        });
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      function closeDetailModal() {
+        if (!modal || !modalCard) return;
+        modal.classList.add('opacity-0');
+        modalCard.classList.remove('scale-100');
+        modalCard.classList.add('scale-95');
+        setTimeout(() => {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }, 280);
+      }
+
+      if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeDetailModal);
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeDetailModal();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+          closeDetailModal();
+        }
+      });
+
+      // Delegated clicks for modal triggers and interactive controls
+      document.addEventListener('click', (e) => {
+        const aiBtn = e.target.closest('[data-open-ai-domain]');
+        if (aiBtn) {
+          const item = AI_DOMAINS.find((d) => d.id === aiBtn.dataset.openAiDomain);
+          if (item) {
+            openDetailModal(
+              item.code,
+              `${item.title} (${item.code})`,
+              `
+                <p class="text-iceWhite/95">${item.detail}</p>
+                <div class="p-4 rounded-xl bg-white/[0.04] border border-electricCyan/25">
+                  <div class="font-mono text-xs text-electricCyan uppercase mb-2">VÍ DỤ ỨNG DỤNG TIÊU BIỂU</div>
+                  <ul class="space-y-2 text-sm text-softGray">
+                    ${item.examples.map((ex) => `<li>• ${ex}</li>`).join('')}
+                  </ul>
+                </div>
+              `
+            );
+          }
+          return;
+        }
+
+        const timeTrigger = e.target.closest('[data-open-timeline]');
+        if (timeTrigger) {
+          const idx = Number(timeTrigger.dataset.openTimeline);
+          const m = TIMELINE_MILESTONES[idx];
+          if (m) {
+            openDetailModal(
+              `MỐC LỊCH SỬ // ${m.year}`,
+              `${m.year} – ${m.title}`,
+              `
+                <p class="text-electricCyan font-medium">${m.subtitle}</p>
+                <p class="text-iceWhite/95">${m.summary}</p>
+                <div class="p-4 rounded-xl bg-white/[0.04] border border-holographicPurple/30">
+                  <div class="font-mono text-xs text-holographicPurple uppercase mb-1.5">BỐI CẢNH &amp; Ý NGHĨA LỊCH SỬ</div>
+                  <p class="text-sm text-softGray">${m.context}</p>
+                </div>
+              `
+            );
+          }
+          return;
+        }
+
+        const bentoTrigger = e.target.closest('[data-open-bento]');
+        if (bentoTrigger) {
+          const idx = Number(bentoTrigger.dataset.openBento);
+          const b = BREAKTHROUGH_ITEMS[idx];
+          if (b) {
+            openDetailModal(
+              `THÀNH TỰU #${b.num}`,
+              b.title,
+              `
+                <p class="text-iceWhite/95">${b.desc}</p>
+                <p class="text-softGray">${b.detail}</p>
+              `
+            );
+          }
+          return;
+        }
+
+        const domainTab = e.target.closest('[data-select-domain]');
+        if (domainTab) {
+          activeDomainId = domainTab.dataset.selectDomain;
+          renderDomainTabsAndShowcase();
+          return;
+        }
+
+        const openDomainDetailBtn = e.target.closest('[data-open-world-domain]');
+        if (openDomainDetailBtn) {
+          const d = WORLD_DOMAINS.find((item) => item.id === openDomainDetailBtn.dataset.openWorldDomain);
+          if (d) {
+            openDetailModal(
+              `ỨNG DỤNG THỰC TIỄN // ${d.label}`,
+              d.headline,
+              `
+                <p class="text-iceWhite/95">${d.summary}</p>
+                <ul class="space-y-2 text-sm text-iceWhite/90">
+                  ${d.points.map((p) => `<li class="p-3 rounded-xl bg-white/[0.04] border border-white/10">• ${p}</li>`).join('')}
+                </ul>
+                <div class="p-4 rounded-xl bg-electricCyan/10 border border-electricCyan/30">
+                  <div class="font-mono text-xs text-electricCyan uppercase mb-1">GÓC NHÌN KHOA HỌC &amp; TRÁCH NHIỆM</div>
+                  <p class="text-sm text-softGray">${d.deepNote}</p>
+                </div>
+              `
+            );
+          }
+          return;
+        }
+
+        const pipeBtn = e.target.closest('[data-select-pipeline]');
+        if (pipeBtn) {
+          activePipelineIndex = Number(pipeBtn.dataset.selectPipeline);
+          renderPipeline();
+        }
+      });
+
+      /* -----------------------------------------------------------------------
+         4. SECTION 09 – INTERACTIVE KNOWLEDGE QUIZ
+         ----------------------------------------------------------------------- */
+      let currentQ = 0;
+      let score = 0;
+      let answered = false;
+
+      const qLabel = document.getElementById('quiz-progress-label');
+      const qScoreLive = document.getElementById('quiz-score-live');
+      const qBar = document.getElementById('quiz-progress-bar');
+      const qText = document.getElementById('quiz-question-text');
+      const qOptions = document.getElementById('quiz-options-list');
+      const qFeedback = document.getElementById('quiz-feedback-box');
+      const qFeedbackStatus = document.getElementById('quiz-feedback-status');
+      const qFeedbackExplain = document.getElementById('quiz-feedback-explanation');
+      const qNextBtn = document.getElementById('quiz-next-btn');
+      const qNextLabel = document.getElementById('quiz-next-label');
+      const qQuestionView = document.getElementById('quiz-question-view');
+      const qResultView = document.getElementById('quiz-result-view');
+      const qFinalScore = document.getElementById('quiz-final-score');
+      const qFinalComment = document.getElementById('quiz-final-comment');
+      const qRestartBtn = document.getElementById('quiz-restart-btn');
+
+      function renderQuizQuestion() {
+        answered = false;
+        const item = QUIZ_QUESTIONS[currentQ];
+        if (!item) return;
+
+        qLabel.textContent = `CÂU HỎI ${currentQ + 1} / ${QUIZ_QUESTIONS.length}`;
+        qScoreLive.textContent = `ĐIỂM: ${score} / ${QUIZ_QUESTIONS.length}`;
+        qBar.style.width = `${((currentQ + 1) / QUIZ_QUESTIONS.length) * 100}%`;
+        qText.textContent = item.q;
+
+        qFeedback.classList.add('hidden');
+        qFeedback.className = 'hidden mt-6 p-4 sm:p-5 rounded-2xl border transition-all duration-300';
+        qNextBtn.disabled = true;
+        qNextLabel.textContent = currentQ === QUIZ_QUESTIONS.length - 1 ? 'Xem kết quả' : 'Câu tiếp theo';
+
+        qOptions.innerHTML = item.options.map((opt, idx) => `
+          <button
+            type="button"
+            data-quiz-option="${idx}"
+            class="quiz-opt-btn w-full text-left px-4 py-3.5 rounded-xl bg-white/[0.04] border border-white/15 text-sm sm:text-base text-iceWhite hover:border-electricCyan hover:bg-white/[0.07] transition-all duration-200"
+          >
+            ${opt}
+          </button>
+        `).join('');
+      }
+
+      if (qOptions) {
+        qOptions.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-quiz-option]');
+          if (!btn || answered) return;
+
+          answered = true;
+          const chosen = Number(btn.dataset.quizOption);
+          const item = QUIZ_QUESTIONS[currentQ];
+          const isCorrect = chosen === item.correct;
+
+          if (isCorrect) {
+            score += 1;
+            qScoreLive.textContent = `ĐIỂM: ${score} / ${QUIZ_QUESTIONS.length}`;
+          }
+
+          // Highlight buttons after selection
+          const allBtns = qOptions.querySelectorAll('.quiz-opt-btn');
+          allBtns.forEach((b, idx) => {
+            b.disabled = true;
+            if (idx === item.correct) {
+              b.classList.remove('border-white/15', 'bg-white/[0.04]');
+              b.classList.add('border-emerald-400', 'bg-emerald-500/15', 'text-iceWhite');
+            } else if (idx === chosen && !isCorrect) {
+              b.classList.remove('border-white/15', 'bg-white/[0.04]');
+              b.classList.add('border-rose-400', 'bg-rose-500/15', 'text-iceWhite');
+            }
+          });
+
+          qFeedback.classList.remove('hidden');
+          if (isCorrect) {
+            qFeedback.classList.add('border-emerald-400/50', 'bg-emerald-500/10');
+            qFeedbackStatus.className = 'font-display font-bold text-sm sm:text-base mb-1 text-emerald-300';
+            qFeedbackStatus.textContent = 'Chính xác!';
+          } else {
+            qFeedback.classList.add('border-rose-400/50', 'bg-rose-500/10');
+            qFeedbackStatus.className = 'font-display font-bold text-sm sm:text-base mb-1 text-rose-300';
+            qFeedbackStatus.textContent = 'Chưa chính xác.';
+          }
+          qFeedbackExplain.textContent = item.explain;
+          qNextBtn.disabled = false;
+        });
+      }
+
+      if (qNextBtn) {
+        qNextBtn.addEventListener('click', () => {
+          if (!answered) return;
+          if (currentQ < QUIZ_QUESTIONS.length - 1) {
+            currentQ += 1;
+            renderQuizQuestion();
+          } else {
+            qQuestionView.classList.add('hidden');
+            qResultView.classList.remove('hidden');
+            qFinalScore.textContent = `${score} / ${QUIZ_QUESTIONS.length} CÂU ĐÚNG`;
+
+            const ratio = score / QUIZ_QUESTIONS.length;
+            if (ratio >= 0.8) {
+              qFinalComment.textContent = 'Xuất sắc! Bạn nắm vững các mốc lịch sử quan trọng và bản chất khoa học của Trí tuệ nhân tạo trong chuyên đề Lịch sử 10.';
+            } else if (ratio >= 0.5) {
+              qFinalComment.textContent = 'Khá tốt! Bạn đã hiểu nhiều nội dung cốt lõi. Hãy ôn lại các mốc lịch sử và khái niệm để đạt điểm cao hơn.';
+            } else {
+              qFinalComment.textContent = 'Hãy khám phá lại các phần Lịch sử và Khái niệm ở trên rồi thử lại bài kiểm tra nhé!';
+            }
+            if (window.lucide) window.lucide.createIcons();
+          }
+        });
+      }
+
+      if (qRestartBtn) {
+        qRestartBtn.addEventListener('click', () => {
+          currentQ = 0;
+          score = 0;
+          answered = false;
+          qResultView.classList.add('hidden');
+          qQuestionView.classList.remove('hidden');
+          renderQuizQuestion();
+        });
+      }
+
+      /* -----------------------------------------------------------------------
+         5. NAVIGATION, SCROLL SPY, SCROLL REVEAL & TIMELINE PROGRESS
+         ----------------------------------------------------------------------- */
+      const navbar = document.getElementById('main-navbar');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const hamburgerIcon = document.getElementById('hamburger-icon');
+      let mobileOpen = false;
+
+      if (mobileMenuBtn && mobileDrawer) {
+        mobileMenuBtn.addEventListener('click', () => {
+          mobileOpen = !mobileOpen;
+          mobileMenuBtn.setAttribute('aria-expanded', String(mobileOpen));
+          if (mobileOpen) {
+            mobileDrawer.style.maxHeight = '420px';
+            mobileDrawer.style.opacity = '1';
+            if (hamburgerIcon) hamburgerIcon.setAttribute('data-lucide', 'x');
+          } else {
+            mobileDrawer.style.maxHeight = '0px';
+            mobileDrawer.style.opacity = '0';
+            if (hamburgerIcon) hamburgerIcon.setAttribute('data-lucide', 'menu');
+          }
+          if (window.lucide) window.lucide.createIcons();
+        });
+
+        mobileDrawer.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileOpen = false;
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            mobileDrawer.style.maxHeight = '0px';
+            mobileDrawer.style.opacity = '0';
+            if (hamburgerIcon) hamburgerIcon.setAttribute('data-lucide', 'menu');
+            if (window.lucide) window.lucide.createIcons();
+          });
+        });
+      }
+
+      const sectionIds = ['hero', 'what-is-ai', 'timeline', 'breakthroughs', 'applications', 'future-ai', 'quiz'];
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      function updateScrollState() {
+        const scrollY = window.scrollY;
+
+        // Navbar glassmorphism transition on scroll
+        if (navbar) {
+          if (scrollY > 36) {
+            navbar.classList.add('bg-midnightNavy/75', 'backdrop-blur-xl', 'border-white/10', 'shadow-lg');
+            navbar.classList.remove('border-transparent');
+          } else {
+            navbar.classList.remove('bg-midnightNavy/75', 'backdrop-blur-xl', 'border-white/10', 'shadow-lg');
+            navbar.classList.add('border-transparent');
+          }
+        }
+
+        // Scroll-spy active indicator
+        let currentSection = 'hero';
+        sectionIds.forEach((id) => {
+          const sec = document.getElementById(id);
+          if (sec) {
+            const top = sec.offsetTop - 180;
+            if (scrollY >= top) currentSection = id;
+          }
+        });
+
+        navLinks.forEach((link) => {
+          const indicator = link.querySelector('.nav-indicator');
+          if (link.dataset.nav === currentSection) {
+            link.classList.remove('text-softGray');
+            link.classList.add('text-iceWhite');
+            if (indicator) indicator.classList.add('scale-x-100');
+          } else {
+            link.classList.add('text-softGray');
+            link.classList.remove('text-iceWhite');
+            if (indicator) indicator.classList.remove('scale-x-100');
+          }
+        });
+
+        // Timeline scroll spine & active milestone glow
+        const timelineSec = document.getElementById('timeline');
+        const progressLine = document.getElementById('timeline-progress-line');
+        if (timelineSec && progressLine) {
+          const rect = timelineSec.getBoundingClientRect();
+          const winH = window.innerHeight;
+          const total = Math.max(rect.height - winH * 0.4, 1);
+          const progressed = Math.min(Math.max((winH * 0.55 - rect.top) / total, 0), 1);
+          progressLine.style.height = `${progressed * 100}%`;
+
+          const nodes = timelineSec.querySelectorAll('.timeline-node');
+          nodes.forEach((node) => {
+            const nRect = node.getBoundingClientRect();
+            const dot = node.querySelector('.timeline-dot');
+            const card = node.querySelector('.timeline-card');
+            const active = nRect.top < winH * 0.65 && nRect.bottom > winH * 0.2;
+            if (dot) {
+              if (active) {
+                dot.classList.add('border-electricCyan', 'bg-electricCyan', 'scale-125', 'shadow-cyanGlow');
+              } else {
+                dot.classList.remove('border-electricCyan', 'bg-electricCyan', 'scale-125', 'shadow-cyanGlow');
+              }
+            }
+            if (card) {
+              if (active) {
+                card.classList.add('border-electricCyan/35');
+              } else {
+                card.classList.remove('border-electricCyan/35');
+              }
+            }
+          });
+        }
+      }
+
+      window.addEventListener('scroll', updateScrollState, { passive: true });
+
+      // One-time Scroll Reveal Observer
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      );
+
+      document.querySelectorAll('.reveal-section').forEach((sec) => {
+        revealObserver.observe(sec);
+      });
+
+      /* -----------------------------------------------------------------------
+         6. MOUSE GLASS REFLECTION, PARALLAX & DESKTOP CUSTOM CURSOR
+         ----------------------------------------------------------------------- */
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isDesktopPointer = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1024px)').matches;
+
+      let mouseX = window.innerWidth * 0.5;
+      let mouseY = window.innerHeight * 0.4;
+      let ringX = mouseX;
+      let ringY = mouseY;
+
+      const cursorDot = document.getElementById('cursor-dot');
+      const cursorRing = document.getElementById('cursor-ring');
+      const parallaxGrid = document.getElementById('parallax-grid');
+
+      if (isDesktopPointer && !prefersReducedMotion && cursorDot && cursorRing) {
+        document.body.classList.add('custom-cursor-enabled');
+        cursorDot.style.display = 'block';
+        cursorRing.style.display = 'block';
+
+        document.addEventListener('mousemove', (e) => {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+          cursorDot.style.left = `${mouseX}px`;
+          cursorDot.style.top = `${mouseY}px`;
+
+          if (parallaxGrid) {
+            const offsetX = ((mouseX / window.innerWidth) - 0.5) * -18;
+            const offsetY = ((mouseY / window.innerHeight) - 0.5) * -18;
+            parallaxGrid.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0)`;
+          }
+        }, { passive: true });
+
+        document.addEventListener('mouseover', (e) => {
+          const targetBtn = e.target.closest('a, button, [role="button"]');
+          const targetCard = e.target.closest('.glass-panel');
+          cursorRing.classList.remove('cursor-hover-btn', 'cursor-hover-card');
+          if (targetBtn) {
+            cursorRing.classList.add('cursor-hover-btn');
+          } else if (targetCard) {
+            cursorRing.classList.add('cursor-hover-card');
+          }
+        });
+
+        const animateCursorRing = () => {
+          ringX += (mouseX - ringX) * 0.14;
+          ringY += (mouseY - ringY) * 0.14;
+          cursorRing.style.left = `${ringX}px`;
+          cursorRing.style.top = `${ringY}px`;
+          requestAnimationFrame(animateCursorRing);
+        };
+        requestAnimationFrame(animateCursorRing);
+      }
+
+      // Glass panel reflection highlight following cursor
+      document.addEventListener('mousemove', (e) => {
+        const panel = e.target.closest('.glass-panel');
+        if (!panel) return;
+        const rect = panel.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        panel.style.setProperty('--mouse-x', `${x}px`);
+        panel.style.setProperty('--mouse-y', `${y}px`);
+      }, { passive: true });
+
+      /* -----------------------------------------------------------------------
+         7. NEURAL PARTICLE CANVAS BACKGROUND (PAUSES WHEN TAB IS HIDDEN)
+         ----------------------------------------------------------------------- */
+      const particleCanvas = document.getElementById('neural-particle-canvas');
+      let tabVisible = true;
+      document.addEventListener('visibilitychange', () => {
+        tabVisible = !document.hidden;
+      });
+
+      if (particleCanvas) {
+        const pCtx = particleCanvas.getContext('2d');
+        let pWidth = 0;
+        let pHeight = 0;
+        let particles = [];
+
+        const resizeParticleCanvas = () => {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          pWidth = window.innerWidth;
+          pHeight = window.innerHeight;
+          particleCanvas.width = Math.floor(pWidth * dpr);
+          particleCanvas.height = Math.floor(pHeight * dpr);
+          pCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const isMobile = pWidth < 768;
+          const count = isMobile ? 42 : prefersReducedMotion ? 36 : 95;
+          particles = Array.from({ length: count }, (_, i) => {
+            const layer = (i % 3) + 1;
+            return {
+              x: Math.random() * pWidth,
+              y: Math.random() * pHeight,
+              vx: (Math.random() - 0.5) * 0.35 * layer,
+              vy: (Math.random() - 0.5) * 0.35 * layer,
+              r: 1.1 + layer * 0.55,
+              layer,
+              phase: Math.random() * Math.PI * 2,
+              isPurple: i % 5 === 0
+            };
+          });
+        };
+
+        resizeParticleCanvas();
+        window.addEventListener('resize', resizeParticleCanvas);
+
+        let pMouseX = -999;
+        let pMouseY = -999;
+        window.addEventListener('mousemove', (e) => {
+          pMouseX = e.clientX;
+          pMouseY = e.clientY;
+        }, { passive: true });
+
+        let tick = 0;
+        const drawParticles = () => {
+          requestAnimationFrame(drawParticles);
+          if (!tabVisible || !pCtx) return;
+
+          tick += 0.02;
+          pCtx.clearRect(0, 0, pWidth, pHeight);
+
+          const linkDist = pWidth < 768 ? 95 : 135;
+
+          for (let i = 0; i < particles.length; i++) {
+            const pt = particles[i];
+            pt.x += pt.vx;
+            pt.y += pt.vy;
+
+            // Gentle pointer repulsion/attraction
+            const dxm = pt.x - pMouseX;
+            const dym = pt.y - pMouseY;
+            const distM = Math.hypot(dxm, dym);
+            if (distM < 130 && distM > 1) {
+              pt.x += (dxm / distM) * 0.65;
+              pt.y += (dym / distM) * 0.65;
+            }
+
+            if (pt.x < -10) pt.x = pWidth + 10;
+            if (pt.x > pWidth + 10) pt.x = -10;
+            if (pt.y < -10) pt.y = pHeight + 10;
+            if (pt.y > pHeight + 10) pt.y = -10;
+
+            const pulse = 0.55 + 0.45 * Math.sin(tick + pt.phase);
+            pCtx.beginPath();
+            pCtx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+            pCtx.fillStyle = pt.isPurple
+              ? `rgba(139, 92, 255, ${0.28 + pulse * 0.45})`
+              : `rgba(0, 229, 255, ${0.25 + pulse * 0.5})`;
+            pCtx.fill();
+
+            for (let j = i + 1; j < particles.length; j++) {
+              const pt2 = particles[j];
+              const dx = pt.x - pt2.x;
+              const dy = pt.y - pt2.y;
+              const dist = Math.hypot(dx, dy);
+              if (dist < linkDist) {
+                const alpha = (1 - dist / linkDist) * 0.16;
+                pCtx.beginPath();
+                pCtx.moveTo(pt.x, pt.y);
+                pCtx.lineTo(pt2.x, pt2.y);
+                pCtx.strokeStyle = `rgba(0, 229, 255, ${alpha.toFixed(3)})`;
+                pCtx.lineWidth = 0.8;
+                pCtx.stroke();
+              }
+            }
+          }
+        };
+        requestAnimationFrame(drawParticles);
+      }
+
+      /* -----------------------------------------------------------------------
+         8. THREE.JS 3D HOLOGRAPHIC AI BRAIN/SPHERE & FUTURE HOLOGRAPHIC CITY
+         ----------------------------------------------------------------------- */
+      function initHero3D() {
+        const canvas = document.getElementById('hero-3d-canvas');
+        const wrapper = document.getElementById('hero-3d-wrapper');
+        if (!canvas || !wrapper || !window.THREE) return;
+
+        try {
+          const scene = new THREE.Scene();
+          const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+          camera.position.set(0, 0, 4.4);
+
+          const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+          const resize = () => {
+            const w = wrapper.clientWidth || 360;
+            const h = wrapper.clientHeight || 360;
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            renderer.setSize(w, h, false);
+          };
+          resize();
+          window.addEventListener('resize', resize);
+
+          const brainGroup = new THREE.Group();
+          scene.add(brainGroup);
+
+          // Inner glowing core sphere
+          const coreGeo = new THREE.IcosahedronGeometry(0.95, 2);
+          const coreMat = new THREE.MeshBasicMaterial({
+            color: 0x00e5ff,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.28
+          });
+          const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+          brainGroup.add(coreMesh);
+
+          // Left & Right Hemisphere Neural Point Clouds
+          const nodeCount = 190;
+          const nodePositions = new Float32Array(nodeCount * 3);
+          const nodeCoords = [];
+
+          for (let i = 0; i < nodeCount; i++) {
+            const u = Math.random();
+            const v = Math.random();
+            const theta = u * 2.0 * Math.PI;
+            const phi = Math.acos(2.0 * v - 1.0);
+            const r = 1.38 + (Math.random() - 0.5) * 0.22;
+
+            let x = r * Math.sin(phi) * Math.cos(theta);
+            let y = r * Math.cos(phi) * 0.88;
+            let z = r * Math.sin(phi) * Math.sin(theta) * 1.08;
+
+            // Slight inter-hemisphere groove along X=0
+            if (Math.abs(x) < 0.12) {
+              x += x >= 0 ? 0.14 : -0.14;
+              y *= 0.92;
+            }
+
+            nodePositions[i * 3] = x;
+            nodePositions[i * 3 + 1] = y;
+            nodePositions[i * 3 + 2] = z;
+            nodeCoords.push(new THREE.Vector3(x, y, z));
+          }
+
+          const pointsGeo = new THREE.BufferGeometry();
+          pointsGeo.setAttribute('position', new THREE.BufferAttribute(nodePositions, 3));
+          const pointsMat = new THREE.PointsMaterial({
+            color: 0x00e5ff,
+            size: 0.065,
+            transparent: true,
+            opacity: 0.92
+          });
+          const pointsMesh = new THREE.Points(pointsGeo, pointsMat);
+          brainGroup.add(pointsMesh);
+
+          // Synaptic connection lines between nearby nodes
+          const lineVerts = [];
+          const maxDist = 0.62;
+          for (let i = 0; i < nodeCoords.length; i++) {
+            for (let j = i + 1; j < nodeCoords.length; j++) {
+              if (nodeCoords[i].distanceTo(nodeCoords[j]) < maxDist) {
+                lineVerts.push(
+                  nodeCoords[i].x, nodeCoords[i].y, nodeCoords[i].z,
+                  nodeCoords[j].x, nodeCoords[j].y, nodeCoords[j].z
+                );
+              }
+            }
+          }
+          const lineGeo = new THREE.BufferGeometry();
+          lineGeo.setAttribute('position', new THREE.Float32BufferAttribute(lineVerts, 3));
+          const lineMat = new THREE.LineBasicMaterial({
+            color: 0x8b5cff,
+            transparent: true,
+            opacity: 0.26
+          });
+          const linesMesh = new THREE.LineSegments(lineGeo, lineMat);
+          brainGroup.add(linesMesh);
+
+          // Orbiting data pulses around the hologram
+          const pulseCount = 24;
+          const pulseGeo = new THREE.SphereGeometry(0.032, 8, 8);
+          const pulseMat = new THREE.MeshBasicMaterial({ color: 0x00e5ff });
+          const pulses = [];
+          for (let k = 0; k < pulseCount; k++) {
+            const m = new THREE.Mesh(pulseGeo, pulseMat);
+            const angle = (k / pulseCount) * Math.PI * 2;
+            const radius = 1.72 + (k % 3) * 0.14;
+            m.userData = { angle, radius, speed: 0.008 + (k % 4) * 0.003, yOff: ((k % 5) - 2) * 0.22 };
+            brainGroup.add(m);
+            pulses.push(m);
+          }
+
+          // Pointer drag & tilt interaction
+          let isDragging = false;
+          let prevX = 0;
+          let prevY = 0;
+          let targetRotY = 0;
+          let targetRotX = 0.18;
+
+          canvas.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            prevX = e.clientX;
+            prevY = e.clientY;
+          });
+          window.addEventListener('mouseup', () => { isDragging = false; });
+          window.addEventListener('mousemove', (e) => {
+            if (isDragging) {
+              targetRotY += (e.clientX - prevX) * 0.01;
+              targetRotX += (e.clientY - prevY) * 0.01;
+              prevX = e.clientX;
+              prevY = e.clientY;
+            } else {
+              const rect = wrapper.getBoundingClientRect();
+              const nx = ((e.clientX - rect.left) / Math.max(rect.width, 1)) - 0.5;
+              const ny = ((e.clientY - rect.top) / Math.max(rect.height, 1)) - 0.5;
+              targetRotY += nx * 0.004;
+              targetRotX = 0.18 + ny * 0.35;
+            }
+          }, { passive: true });
+
+          canvas.addEventListener('touchstart', (e) => {
+            if (e.touches.length === 1) {
+              isDragging = true;
+              prevX = e.touches[0].clientX;
+              prevY = e.touches[0].clientY;
+            }
+          }, { passive: true });
+
+          canvas.addEventListener('touchmove', (e) => {
+            if (isDragging && e.touches.length === 1) {
+              targetRotY += (e.touches[0].clientX - prevX) * 0.012;
+              targetRotX += (e.touches[0].clientY - prevY) * 0.012;
+              prevX = e.touches[0].clientX;
+              prevY = e.touches[0].clientY;
+            }
+          }, { passive: true });
+
+          canvas.addEventListener('touchend', () => { isDragging = false; });
+
+          const animateHero = () => {
+            requestAnimationFrame(animateHero);
+            if (!tabVisible) return;
+
+            if (!isDragging && !prefersReducedMotion) {
+              targetRotY += 0.0045;
+            }
+
+            brainGroup.rotation.y += (targetRotY - brainGroup.rotation.y) * 0.08;
+            brainGroup.rotation.x += (targetRotX - brainGroup.rotation.x) * 0.08;
+            coreMesh.rotation.y -= 0.003;
+
+            pulses.forEach((p) => {
+              p.userData.angle += p.userData.speed;
+              p.position.x = Math.cos(p.userData.angle) * p.userData.radius;
+              p.position.z = Math.sin(p.userData.angle) * p.userData.radius;
+              p.position.y = p.userData.yOff + Math.sin(p.userData.angle * 2) * 0.18;
+            });
+
+            renderer.render(scene, camera);
+          };
+          animateHero();
+        } catch (err) {
+          // Graceful fallback if WebGL context is unavailable
+          wrapper.innerHTML = `
+            <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center">
+              <div class="w-24 h-24 rounded-full bg-electricCyan/15 border border-electricCyan/50 flex items-center justify-center shadow-cyanGlow mb-4">
+                <span class="font-tech text-xl text-electricCyan">AI</span>
+              </div>
+              <p class="font-mono text-xs text-softGray">HOLOGRAPHIC NEURAL CORE</p>
+            </div>
+          `;
+        }
+      }
+
+      function initFutureCity3D() {
+        const canvas = document.getElementById('future-3d-canvas');
+        const wrapper = document.getElementById('future-3d-wrapper');
+        if (!canvas || !wrapper || !window.THREE) return;
+
+        try {
+          const scene = new THREE.Scene();
+          const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 100);
+          camera.position.set(0, 2.2, 7.5);
+          camera.lookAt(0, 0.8, 0);
+
+          const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+          const resize = () => {
+            const w = wrapper.clientWidth || 400;
+            const h = wrapper.clientHeight || 380;
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            renderer.setSize(w, h, false);
+          };
+          resize();
+          window.addEventListener('resize', resize);
+
+          const cityGroup = new THREE.Group();
+          scene.add(cityGroup);
+
+          // Base Holographic Grid
+          const gridHelper = new THREE.GridHelper(10, 20, 0x00e5ff, 0x247bff);
+          gridHelper.position.y = -0.8;
+          gridHelper.material.transparent = true;
+          gridHelper.material.opacity = 0.25;
+          cityGroup.add(gridHelper);
+
+          // Giant Central Glowing AI Sphere
+          const aiSphereGeo = new THREE.SphereGeometry(1.05, 24, 24);
+          const aiSphereMat = new THREE.MeshBasicMaterial({
+            color: 0x00e5ff,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.55
+          });
+          const aiSphere = new THREE.Mesh(aiSphereGeo, aiSphereMat);
+          aiSphere.position.set(0, 1.35, 0);
+          cityGroup.add(aiSphere);
+
+          // Holographic Towers arranged around center
+          const towerMat = new THREE.MeshBasicMaterial({
+            color: 0x8b5cff,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.42
+          });
+
+          const towerCount = 18;
+          for (let i = 0; i < towerCount; i++) {
+            const angle = (i / towerCount) * Math.PI * 2;
+            const radius = 2.5 + (i % 2) * 0.9;
+            const height = 1.1 + ((i * 7) % 5) * 0.55;
+            const w = 0.36;
+
+            const geo = new THREE.BoxGeometry(w, height, w);
+            const mesh = new THREE.Mesh(geo, towerMat);
+            mesh.position.set(
+              Math.cos(angle) * radius,
+              -0.8 + height / 2,
+              Math.sin(angle) * radius
+            );
+            cityGroup.add(mesh);
+          }
+
+          let parallaxX = 0;
+          let parallaxY = 0;
+
+          wrapper.addEventListener('mousemove', (e) => {
+            const rect = wrapper.getBoundingClientRect();
+            parallaxX = ((e.clientX - rect.left) / Math.max(rect.width, 1) - 0.5) * 0.7;
+            parallaxY = ((e.clientY - rect.top) / Math.max(rect.height, 1) - 0.5) * 0.35;
+          }, { passive: true });
+
+          const animateCity = () => {
+            requestAnimationFrame(animateCity);
+            if (!tabVisible) return;
+
+            if (!prefersReducedMotion) {
+              cityGroup.rotation.y += 0.0028;
+              aiSphere.rotation.y -= 0.006;
+              aiSphere.rotation.x += 0.003;
+            }
+            camera.position.x += (parallaxX * 2.2 - camera.position.x) * 0.06;
+            camera.position.y += (2.2 - parallaxY * 1.4 - camera.position.y) * 0.06;
+            camera.lookAt(0, 0.8, 0);
+
+            renderer.render(scene, camera);
+          };
+          animateCity();
+        } catch (err) {
+          // Graceful fallback if WebGL is unavailable
+        }
+      }
+
+      /* -----------------------------------------------------------------------
+         DEDICATED VIDEO VIEWER LOGIC
+         ----------------------------------------------------------------------- */
+      function parseVideoSource(rawUrl) {
+        try {
+          const parsed = new URL(rawUrl.trim());
+          const host = parsed.hostname.replace(/^www\./, '');
+
+          if (host === 'youtu.be') {
+            const vid = parsed.pathname.split('/').filter(Boolean)[0];
+            if (vid) return { type: 'youtube', id: vid };
+          }
+
+          if (host.endsWith('youtube.com')) {
+            const vParam = parsed.searchParams.get('v');
+            if (vParam) return { type: 'youtube', id: vParam };
+            const parts = parsed.pathname.split('/').filter(Boolean);
+            if ((parts[0] === 'embed' || parts[0] === 'shorts') && parts[1]) {
+              return { type: 'youtube', id: parts[1] };
+            }
+          }
+
+          if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+            return { type: 'direct', src: parsed.href };
+          }
+          return null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function setupVideoViewer() {
+        const input = document.getElementById('video-url-input');
+        const loadBtn = document.getElementById('video-load-btn');
+        const stage = document.getElementById('video-stage');
+        if (!input || !loadBtn || !stage) return;
+
+        const defaultVideoUrl = 'https://www.image2url.com/r2/default/videos/1796309535927-686bbea3-c53e-47a6-b59f-4606a016a9ad.mp4';
+        input.value = defaultVideoUrl;
+
+        const renderVideo = () => {
+          const source = parseVideoSource(input.value);
+          stage.innerHTML = '';
+
+          if (!source) {
+            stage.innerHTML = `
+              <div class="text-center p-6 space-y-2">
+                <p class="font-display text-sm sm:text-base font-semibold text-rose-300">
+                  Đường dẫn video chưa hợp lệ
+                </p>
+                <p class="text-xs sm:text-sm text-softGray">
+                  Vui lòng nhập đúng liên kết YouTube hoặc đường dẫn video trực tiếp bắt đầu bằng http:// hoặc https://.
+                </p>
+              </div>
+            `;
+            return;
+          }
+
+          if (source.type === 'youtube') {
+            const iframe = document.createElement('iframe');
+            iframe.src = `https://www.youtube.com/embed/${encodeURIComponent(source.id)}`;
+            iframe.title = 'Trình phát video';
+            iframe.className = 'w-full h-full border-0';
+            iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+            iframe.allowFullscreen = true;
+            stage.appendChild(iframe);
+          } else {
+            const videoEl = document.createElement('video');
+            videoEl.src = source.src;
+            videoEl.controls = true;
+            videoEl.className = 'w-full h-full object-contain bg-black';
+            stage.appendChild(videoEl);
+          }
+        };
+
+        loadBtn.addEventListener('click', renderVideo);
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            renderVideo();
+          }
+        });
+      }
+
+      /* -----------------------------------------------------------------------
+         9. BOOTSTRAP & FAST PRELOADER EXIT (1 - 1.4s)
+         ----------------------------------------------------------------------- */
+      window.addEventListener('load', () => {
+        renderAIDomains();
+        renderTimeline();
+        renderBentoGrid();
+        renderDomainTabsAndShowcase();
+        renderPipeline();
+        renderQuizQuestion();
+        setupVideoViewer();
+        updateScrollState();
+
+        if (window.lucide) {
+          window.lucide.createIcons();
+        }
+
+        initHero3D();
+        initFutureCity3D();
+
+        const bar = document.getElementById('preloader-bar');
+        const preloader = document.getElementById('page-preloader');
+
+        setTimeout(() => {
+          if (bar) bar.style.width = '100%';
+        }, 120);
+
+        setTimeout(() => {
+          if (preloader) {
+            preloader.classList.add('opacity-0', 'scale-105', 'pointer-events-none');
+            setTimeout(() => {
+              preloader.style.display = 'none';
+            }, 650);
+          }
+
+          // Trigger staggered Hero reveal
+          ['hero-eyebrow', 'hero-title', 'hero-subtitle', 'hero-desc', 'hero-cta', 'hero-meta', 'hero-3d-wrapper'].forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) {
+              el.classList.remove('opacity-0', 'translate-y-4', 'translate-y-5', 'translate-y-6', 'scale-90');
+              el.classList.add('opacity-100', 'translate-y-0', 'scale-100');
+            }
+          });
+        }, 850);
+      });
+    })();
+  </script>
+</body>
+</html>
